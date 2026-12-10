@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.csv
+*.apkg
+*.txt
+!requirements.txt
+.DS_Store
+Thumbs.db
