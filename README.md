@@ -4,6 +4,10 @@
 **Affiliation:** Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India  
 **Contact:** adityavashistha24405@gmail.com  
 
+**Co-Author:** Faizan Ahmed Khan
+**Affiliation:** Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India
+**Contact:** faizanahmedk09@gmail.com 
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B365D.svg)](LICENSE)
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-0D9488.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Serving-0F766E.svg)](https://fastapi.tiangolo.com/)
