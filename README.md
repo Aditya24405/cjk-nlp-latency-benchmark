@@ -6,6 +6,7 @@
 
 **Co-Author:** Faizan Ahmed Khan <br>
 **Affiliation:** Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India <br>
+**Contact:** faizanahmedk09@gmail.com
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B365D.svg)](LICENSE)
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-0D9488.svg)](https://www.python.org/)
