@@ -101,7 +101,6 @@ cjk-nlp-latency-benchmark/
 - **RAM:** 24 GB DDR5
 - **Software:** Windows 11, Python 3.10, PyTorch (CUDA), Hugging Face `transformers==4.48.3`, FastAPI, Uvicorn
 
-## Reproduction Steps
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
+
+  
+
