@@ -93,6 +93,7 @@ cjk-nlp-latency-benchmark/
 ├── requirements.txt
 ├── LICENSE
 └── README.md
+```
 
 ## Hardware & Environment
 - **CPU:** Intel Core i7-13650HX
