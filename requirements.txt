@@ -11,3 +11,6 @@ datasets
 fastapi
 uvicorn
 requests
+httpx
+onnx
+onnxruntime
