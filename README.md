@@ -5,7 +5,7 @@
 **Contact:** adityavashistha24405@gmail.com  
 
 **Co-Author:** Faizan Ahmed Khan <br>
-**Affiliation:** Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India <br>
+**Affiliation:** Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India<br>
 **Contact:** faizanahmedk09@gmail.com
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1B365D.svg)](LICENSE)
