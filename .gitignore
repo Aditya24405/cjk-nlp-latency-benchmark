@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+results/
+data/processed/ja_*.csv
+data/raw/
+*.apkg
+*.onnx
+requirements-lock.txt
+!results/.gitkeep

@@ -1,0 +1,85 @@
+{
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 1,
+  "warmup": {
+    "local_iterations": 20,
+    "http_requests_per_run": 1
+  },
+  "repeats": {
+    "independent_runs": 5,
+    "tail_latency_runs": 10
+  },
+  "threads": {
+    "omp_num_threads": 14,
+    "torch_intra_op": 14,
+    "ort_intra_op": 14,
+    "ort_inter_op": 1,
+    "os_affinity": "none"
+  },
+  "precision": {
+    "pytorch_cuda": "fp32",
+    "autocast": false,
+    "tf32_matmul": false,
+    "tf32_cudnn": null
+  },
+  "quantization": {
+    "method": "dynamic",
+    "weight_type": "QInt8",
+    "onnx_opset": 14,
+    "per_channel": false,
+    "reduce_range": false,
+    "op_types_to_quantize": null,
+    "ort_graph_optimization": "ORT_ENABLE_ALL",
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "corpus": {
+    "expected_per_language": 25666,
+    "expected_total": 76998,
+    "min_chars": 4,
+    "max_chars": 80,
+    "text_column": "text",
+    "sampling_seed": 42
+  },
+  "languages": {
+    "ja": {
+      "corpus_path": "data/processed/ja_25666.csv",
+      "source": "anki",
+      "source_detail": "Anki decks: Core 2k/6k Optimized Japanese Vocabulary, JPDB 30k, core grammar deck",
+      "tier1": "mecab",
+      "hf_id": "izumi-lab/electra-small-japanese-discriminator",
+      "revision": "990fd69669ecae8d35e6321a07601c163cf56890",
+      "onnx_fp32_path": "models/ja_electra_fp32.onnx",
+      "onnx_int8_path": "models/ja_electra_int8.onnx"
+    },
+    "zh": {
+      "corpus_path": "data/processed/zh_25666.csv",
+      "source": "opus-100",
+      "source_detail": "Helsinki-NLP/opus-100 en-zh training split, target side",
+      "tier1": "jieba",
+      "hf_id": "hfl/chinese-electra-180g-small-discriminator",
+      "revision": "826a243f3f387450ef8d70de9c3d0706d8d8e924",
+      "onnx_fp32_path": "models/zh_electra_fp32.onnx",
+      "onnx_int8_path": "models/zh_electra_int8.onnx"
+    },
+    "ko": {
+      "corpus_path": "data/processed/ko_25666.csv",
+      "source": "opus-100",
+      "source_detail": "Helsinki-NLP/opus-100 en-ko training split, target side",
+      "tier1": "kiwi",
+      "hf_id": "monologg/koelectra-small-v3-discriminator",
+      "revision": "7488f8db0f208beff4a1f3f9bb3ed04650a89ed7",
+      "onnx_fp32_path": "models/ko_electra_fp32.onnx",
+      "onnx_int8_path": "models/ko_electra_int8.onnx"
+    }
+  },
+  "concurrency": {
+    "levels": [1, 5, 10, 25, 50],
+    "requests_per_user": 20,
+    "uvicorn_workers": 1
+  },
+  "hybrid": {
+    "escalation_levels": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "requests_per_level": 1000
+  }
+}
