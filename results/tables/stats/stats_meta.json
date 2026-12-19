@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-12-19T21:05:15.394057+00:00",
+  "root": "results",
+  "bootstrap": 2000,
+  "seed": 42,
+  "rtd_threshold": 0.5,
+  "inputs": {
+    "local": {
+      "rows": 150000,
+      "runs": 5
+    },
+    "http": {
+      "rows": 121200,
+      "runs": 5
+    },
+    "hybrid": {
+      "rows": 240000,
+      "runs": 5
+    },
+    "ablation": {
+      "variants": true
+    }
+  },
+  "reconciliation_counts": {
+    "PASS": 449
+  }
+}

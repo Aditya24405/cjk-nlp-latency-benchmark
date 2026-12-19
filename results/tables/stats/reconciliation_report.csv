@@ -1,0 +1,450 @@
+scope,description,expected,observed,status
+provenance,every step returned 0,all 0,all 0,PASS
+provenance,manifest failure count is zero,0,0,PASS
+provenance,run was not a smoke test,False,False,PASS
+provenance,git tree was clean,False,False,PASS
+provenance,interpreter recorded and inside a virtual environment,True,True,PASS
+provenance,OMP_NUM_THREADS set to the configured value,set,14,PASS
+provenance,env manifest commit equals run manifest commit,5274094fe4e6a85dcac5d339e6f772519cd8b607,5274094fe4e6a85dcac5d339e6f772519cd8b607,PASS
+provenance,env manifest config hash equals run manifest config hash,b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31,b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31,PASS
+provenance,package versions identical in env manifest and run manifest,no mismatches,no mismatches,PASS
+provenance,env manifest recorded a CUDA-capable torch,True,True,PASS
+provenance,env manifest python executable matches run manifest,D:\Coding\cjk-nlp-latency-benchmark\.venv\Scripts\python.exe,D:\Coding\cjk-nlp-latency-benchmark\.venv\Scripts\python.exe,PASS
+provenance,every model revision is pinned and equals the resolved SHA,pinned == resolved,ok,PASS
+provenance,ONNX model hashes in env manifest equal export report hashes,no mismatches,no mismatches,PASS
+local,number of runs equals manifest,5,5,PASS
+local,run0 ja onnx_fp32_cpu: row count,2000,2000,PASS
+local,run0 ja onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run0 ja onnx_int8_cpu: row count,2000,2000,PASS
+local,run0 ja onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run0 ja tier1: row count,2000,2000,PASS
+local,run0 ja tier1: sentence ids unique,True,True,PASS
+local,run0 ja torch_cpu_fp32: row count,2000,2000,PASS
+local,run0 ja torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run0 ja torch_cuda_fp32: row count,2000,2000,PASS
+local,run0 ja torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run0 ko onnx_fp32_cpu: row count,2000,2000,PASS
+local,run0 ko onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run0 ko onnx_int8_cpu: row count,2000,2000,PASS
+local,run0 ko onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run0 ko tier1: row count,2000,2000,PASS
+local,run0 ko tier1: sentence ids unique,True,True,PASS
+local,run0 ko torch_cpu_fp32: row count,2000,2000,PASS
+local,run0 ko torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run0 ko torch_cuda_fp32: row count,2000,2000,PASS
+local,run0 ko torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run0 zh onnx_fp32_cpu: row count,2000,2000,PASS
+local,run0 zh onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run0 zh onnx_int8_cpu: row count,2000,2000,PASS
+local,run0 zh onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run0 zh tier1: row count,2000,2000,PASS
+local,run0 zh tier1: sentence ids unique,True,True,PASS
+local,run0 zh torch_cpu_fp32: row count,2000,2000,PASS
+local,run0 zh torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run0 zh torch_cuda_fp32: row count,2000,2000,PASS
+local,run0 zh torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run0 ja: identical sentence set across backends,identical,identical,PASS
+local,run0 ja: sample hash equals meta,258e670a1c5e,258e670a1c5e,PASS
+local,run0 ja: backend order equals meta,"['tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'torch_cuda_fp32', 'onnx_int8_cpu']","['tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'torch_cuda_fp32', 'onnx_int8_cpu']",PASS
+local,run0 zh: identical sentence set across backends,identical,identical,PASS
+local,run0 zh: sample hash equals meta,7dd06bd62fe1,7dd06bd62fe1,PASS
+local,run0 zh: backend order equals meta,"['tier1', 'onnx_fp32_cpu', 'torch_cpu_fp32', 'onnx_int8_cpu', 'torch_cuda_fp32']","['tier1', 'onnx_fp32_cpu', 'torch_cpu_fp32', 'onnx_int8_cpu', 'torch_cuda_fp32']",PASS
+local,run0 ko: identical sentence set across backends,identical,identical,PASS
+local,run0 ko: sample hash equals meta,b6a43d86e616,b6a43d86e616,PASS
+local,run0 ko: backend order equals meta,"['onnx_int8_cpu', 'onnx_fp32_cpu', 'tier1', 'torch_cpu_fp32', 'torch_cuda_fp32']","['onnx_int8_cpu', 'onnx_fp32_cpu', 'tier1', 'torch_cpu_fp32', 'torch_cuda_fp32']",PASS
+local,run0: total equals sum of components,max abs diff < 1e-6,3.552713678800501e-15,PASS
+local,run0: all totals finite and positive,True,True,PASS
+local,run0: tier-2 rows have a finite RTD score,True,True,PASS
+local,run0: no backend skipped,none skipped,none skipped,PASS
+local,run1 ja onnx_fp32_cpu: row count,2000,2000,PASS
+local,run1 ja onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run1 ja onnx_int8_cpu: row count,2000,2000,PASS
+local,run1 ja onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run1 ja tier1: row count,2000,2000,PASS
+local,run1 ja tier1: sentence ids unique,True,True,PASS
+local,run1 ja torch_cpu_fp32: row count,2000,2000,PASS
+local,run1 ja torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run1 ja torch_cuda_fp32: row count,2000,2000,PASS
+local,run1 ja torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run1 ko onnx_fp32_cpu: row count,2000,2000,PASS
+local,run1 ko onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run1 ko onnx_int8_cpu: row count,2000,2000,PASS
+local,run1 ko onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run1 ko tier1: row count,2000,2000,PASS
+local,run1 ko tier1: sentence ids unique,True,True,PASS
+local,run1 ko torch_cpu_fp32: row count,2000,2000,PASS
+local,run1 ko torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run1 ko torch_cuda_fp32: row count,2000,2000,PASS
+local,run1 ko torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run1 zh onnx_fp32_cpu: row count,2000,2000,PASS
+local,run1 zh onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run1 zh onnx_int8_cpu: row count,2000,2000,PASS
+local,run1 zh onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run1 zh tier1: row count,2000,2000,PASS
+local,run1 zh tier1: sentence ids unique,True,True,PASS
+local,run1 zh torch_cpu_fp32: row count,2000,2000,PASS
+local,run1 zh torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run1 zh torch_cuda_fp32: row count,2000,2000,PASS
+local,run1 zh torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run1 ja: identical sentence set across backends,identical,identical,PASS
+local,run1 ja: same sentence set as run 0,identical,identical,PASS
+local,run1 ja: sample hash equals meta,6f06a22bf7b3,6f06a22bf7b3,PASS
+local,run1 ja: backend order equals meta,"['tier1', 'torch_cuda_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'torch_cpu_fp32']","['tier1', 'torch_cuda_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'torch_cpu_fp32']",PASS
+local,run1 zh: identical sentence set across backends,identical,identical,PASS
+local,run1 zh: same sentence set as run 0,identical,identical,PASS
+local,run1 zh: sample hash equals meta,66eb1b5c3a15,66eb1b5c3a15,PASS
+local,run1 zh: backend order equals meta,"['onnx_fp32_cpu', 'tier1', 'torch_cpu_fp32', 'onnx_int8_cpu', 'torch_cuda_fp32']","['onnx_fp32_cpu', 'tier1', 'torch_cpu_fp32', 'onnx_int8_cpu', 'torch_cuda_fp32']",PASS
+local,run1 ko: identical sentence set across backends,identical,identical,PASS
+local,run1 ko: same sentence set as run 0,identical,identical,PASS
+local,run1 ko: sample hash equals meta,6fb5630084ac,6fb5630084ac,PASS
+local,run1 ko: backend order equals meta,"['tier1', 'torch_cpu_fp32', 'onnx_int8_cpu', 'torch_cuda_fp32', 'onnx_fp32_cpu']","['tier1', 'torch_cpu_fp32', 'onnx_int8_cpu', 'torch_cuda_fp32', 'onnx_fp32_cpu']",PASS
+local,run1: total equals sum of components,max abs diff < 1e-6,1.7763568394002505e-15,PASS
+local,run1: all totals finite and positive,True,True,PASS
+local,run1: tier-2 rows have a finite RTD score,True,True,PASS
+local,run1: no backend skipped,none skipped,none skipped,PASS
+local,run2 ja onnx_fp32_cpu: row count,2000,2000,PASS
+local,run2 ja onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run2 ja onnx_int8_cpu: row count,2000,2000,PASS
+local,run2 ja onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run2 ja tier1: row count,2000,2000,PASS
+local,run2 ja tier1: sentence ids unique,True,True,PASS
+local,run2 ja torch_cpu_fp32: row count,2000,2000,PASS
+local,run2 ja torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run2 ja torch_cuda_fp32: row count,2000,2000,PASS
+local,run2 ja torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run2 ko onnx_fp32_cpu: row count,2000,2000,PASS
+local,run2 ko onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run2 ko onnx_int8_cpu: row count,2000,2000,PASS
+local,run2 ko onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run2 ko tier1: row count,2000,2000,PASS
+local,run2 ko tier1: sentence ids unique,True,True,PASS
+local,run2 ko torch_cpu_fp32: row count,2000,2000,PASS
+local,run2 ko torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run2 ko torch_cuda_fp32: row count,2000,2000,PASS
+local,run2 ko torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run2 zh onnx_fp32_cpu: row count,2000,2000,PASS
+local,run2 zh onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run2 zh onnx_int8_cpu: row count,2000,2000,PASS
+local,run2 zh onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run2 zh tier1: row count,2000,2000,PASS
+local,run2 zh tier1: sentence ids unique,True,True,PASS
+local,run2 zh torch_cpu_fp32: row count,2000,2000,PASS
+local,run2 zh torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run2 zh torch_cuda_fp32: row count,2000,2000,PASS
+local,run2 zh torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run2 ja: identical sentence set across backends,identical,identical,PASS
+local,run2 ja: same sentence set as run 0,identical,identical,PASS
+local,run2 ja: sample hash equals meta,22b14e80be43,22b14e80be43,PASS
+local,run2 ja: backend order equals meta,"['tier1', 'onnx_fp32_cpu', 'torch_cuda_fp32', 'onnx_int8_cpu', 'torch_cpu_fp32']","['tier1', 'onnx_fp32_cpu', 'torch_cuda_fp32', 'onnx_int8_cpu', 'torch_cpu_fp32']",PASS
+local,run2 zh: identical sentence set across backends,identical,identical,PASS
+local,run2 zh: same sentence set as run 0,identical,identical,PASS
+local,run2 zh: sample hash equals meta,85414025db67,85414025db67,PASS
+local,run2 zh: backend order equals meta,"['torch_cuda_fp32', 'tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu']","['torch_cuda_fp32', 'tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu']",PASS
+local,run2 ko: identical sentence set across backends,identical,identical,PASS
+local,run2 ko: same sentence set as run 0,identical,identical,PASS
+local,run2 ko: sample hash equals meta,98f9f236ce6a,98f9f236ce6a,PASS
+local,run2 ko: backend order equals meta,"['onnx_int8_cpu', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'torch_cuda_fp32', 'tier1']","['onnx_int8_cpu', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'torch_cuda_fp32', 'tier1']",PASS
+local,run2: total equals sum of components,max abs diff < 1e-6,1.7763568394002505e-15,PASS
+local,run2: all totals finite and positive,True,True,PASS
+local,run2: tier-2 rows have a finite RTD score,True,True,PASS
+local,run2: no backend skipped,none skipped,none skipped,PASS
+local,run3 ja onnx_fp32_cpu: row count,2000,2000,PASS
+local,run3 ja onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run3 ja onnx_int8_cpu: row count,2000,2000,PASS
+local,run3 ja onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run3 ja tier1: row count,2000,2000,PASS
+local,run3 ja tier1: sentence ids unique,True,True,PASS
+local,run3 ja torch_cpu_fp32: row count,2000,2000,PASS
+local,run3 ja torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run3 ja torch_cuda_fp32: row count,2000,2000,PASS
+local,run3 ja torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run3 ko onnx_fp32_cpu: row count,2000,2000,PASS
+local,run3 ko onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run3 ko onnx_int8_cpu: row count,2000,2000,PASS
+local,run3 ko onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run3 ko tier1: row count,2000,2000,PASS
+local,run3 ko tier1: sentence ids unique,True,True,PASS
+local,run3 ko torch_cpu_fp32: row count,2000,2000,PASS
+local,run3 ko torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run3 ko torch_cuda_fp32: row count,2000,2000,PASS
+local,run3 ko torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run3 zh onnx_fp32_cpu: row count,2000,2000,PASS
+local,run3 zh onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run3 zh onnx_int8_cpu: row count,2000,2000,PASS
+local,run3 zh onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run3 zh tier1: row count,2000,2000,PASS
+local,run3 zh tier1: sentence ids unique,True,True,PASS
+local,run3 zh torch_cpu_fp32: row count,2000,2000,PASS
+local,run3 zh torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run3 zh torch_cuda_fp32: row count,2000,2000,PASS
+local,run3 zh torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run3 ja: identical sentence set across backends,identical,identical,PASS
+local,run3 ja: same sentence set as run 0,identical,identical,PASS
+local,run3 ja: sample hash equals meta,9e20b63aeafb,9e20b63aeafb,PASS
+local,run3 ja: backend order equals meta,"['torch_cuda_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'tier1', 'torch_cpu_fp32']","['torch_cuda_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'tier1', 'torch_cpu_fp32']",PASS
+local,run3 zh: identical sentence set across backends,identical,identical,PASS
+local,run3 zh: same sentence set as run 0,identical,identical,PASS
+local,run3 zh: sample hash equals meta,0410f28570c0,0410f28570c0,PASS
+local,run3 zh: backend order equals meta,"['onnx_int8_cpu', 'torch_cpu_fp32', 'tier1', 'torch_cuda_fp32', 'onnx_fp32_cpu']","['onnx_int8_cpu', 'torch_cpu_fp32', 'tier1', 'torch_cuda_fp32', 'onnx_fp32_cpu']",PASS
+local,run3 ko: identical sentence set across backends,identical,identical,PASS
+local,run3 ko: same sentence set as run 0,identical,identical,PASS
+local,run3 ko: sample hash equals meta,fc5e7344b8a2,fc5e7344b8a2,PASS
+local,run3 ko: backend order equals meta,"['tier1', 'onnx_int8_cpu', 'torch_cuda_fp32', 'torch_cpu_fp32', 'onnx_fp32_cpu']","['tier1', 'onnx_int8_cpu', 'torch_cuda_fp32', 'torch_cpu_fp32', 'onnx_fp32_cpu']",PASS
+local,run3: total equals sum of components,max abs diff < 1e-6,1.7763568394002505e-15,PASS
+local,run3: all totals finite and positive,True,True,PASS
+local,run3: tier-2 rows have a finite RTD score,True,True,PASS
+local,run3: no backend skipped,none skipped,none skipped,PASS
+local,run4 ja onnx_fp32_cpu: row count,2000,2000,PASS
+local,run4 ja onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run4 ja onnx_int8_cpu: row count,2000,2000,PASS
+local,run4 ja onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run4 ja tier1: row count,2000,2000,PASS
+local,run4 ja tier1: sentence ids unique,True,True,PASS
+local,run4 ja torch_cpu_fp32: row count,2000,2000,PASS
+local,run4 ja torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run4 ja torch_cuda_fp32: row count,2000,2000,PASS
+local,run4 ja torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run4 ko onnx_fp32_cpu: row count,2000,2000,PASS
+local,run4 ko onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run4 ko onnx_int8_cpu: row count,2000,2000,PASS
+local,run4 ko onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run4 ko tier1: row count,2000,2000,PASS
+local,run4 ko tier1: sentence ids unique,True,True,PASS
+local,run4 ko torch_cpu_fp32: row count,2000,2000,PASS
+local,run4 ko torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run4 ko torch_cuda_fp32: row count,2000,2000,PASS
+local,run4 ko torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run4 zh onnx_fp32_cpu: row count,2000,2000,PASS
+local,run4 zh onnx_fp32_cpu: sentence ids unique,True,True,PASS
+local,run4 zh onnx_int8_cpu: row count,2000,2000,PASS
+local,run4 zh onnx_int8_cpu: sentence ids unique,True,True,PASS
+local,run4 zh tier1: row count,2000,2000,PASS
+local,run4 zh tier1: sentence ids unique,True,True,PASS
+local,run4 zh torch_cpu_fp32: row count,2000,2000,PASS
+local,run4 zh torch_cpu_fp32: sentence ids unique,True,True,PASS
+local,run4 zh torch_cuda_fp32: row count,2000,2000,PASS
+local,run4 zh torch_cuda_fp32: sentence ids unique,True,True,PASS
+local,run4 ja: identical sentence set across backends,identical,identical,PASS
+local,run4 ja: same sentence set as run 0,identical,identical,PASS
+local,run4 ja: sample hash equals meta,713d3a5179cf,713d3a5179cf,PASS
+local,run4 ja: backend order equals meta,"['tier1', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'torch_cpu_fp32', 'torch_cuda_fp32']","['tier1', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'torch_cpu_fp32', 'torch_cuda_fp32']",PASS
+local,run4 zh: identical sentence set across backends,identical,identical,PASS
+local,run4 zh: same sentence set as run 0,identical,identical,PASS
+local,run4 zh: sample hash equals meta,ef329ed32470,ef329ed32470,PASS
+local,run4 zh: backend order equals meta,"['tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'torch_cuda_fp32']","['tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu', 'onnx_int8_cpu', 'torch_cuda_fp32']",PASS
+local,run4 ko: identical sentence set across backends,identical,identical,PASS
+local,run4 ko: same sentence set as run 0,identical,identical,PASS
+local,run4 ko: sample hash equals meta,730b7bf76974,730b7bf76974,PASS
+local,run4 ko: backend order equals meta,"['onnx_int8_cpu', 'torch_cuda_fp32', 'tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu']","['onnx_int8_cpu', 'torch_cuda_fp32', 'tier1', 'torch_cpu_fp32', 'onnx_fp32_cpu']",PASS
+local,run4: total equals sum of components,max abs diff < 1e-6,1.7763568394002505e-15,PASS
+local,run4: all totals finite and positive,True,True,PASS
+local,run4: tier-2 rows have a finite RTD score,True,True,PASS
+local,run4: no backend skipped,none skipped,none skipped,PASS
+http,number of runs equals manifest,5,5,PASS
+http,run0 async_blocking: endpoints,6,6,PASS
+http,run0 async_blocking: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run0 async_blocking: sequential requests,1200,1200,PASS
+http,run0 async_blocking: requests per endpoint,1820,[1820],PASS
+http,run0 async_blocking: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run0 async_blocking: every request succeeded,all ok,{'ok': 12120},PASS
+http,run0 async_blocking: request ids unique,True,True,PASS
+http,run0 async_blocking: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run0 async_blocking: every client request is in the server log,subset,subset,PASS
+http,run0 async_blocking: server log ids unique,True,True,PASS
+http,run0 async_blocking: runtime reconciliation flag,True,True,PASS
+http,run0 async_blocking: runtime attempted equals raw rows,12120,12120,PASS
+http,run0 async_blocking: levels table equals values recomputed from raw requests,0,0,PASS
+http,run0 async_blocking: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run0 sync_threadpool: endpoints,6,6,PASS
+http,run0 sync_threadpool: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run0 sync_threadpool: sequential requests,1200,1200,PASS
+http,run0 sync_threadpool: requests per endpoint,1820,[1820],PASS
+http,run0 sync_threadpool: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run0 sync_threadpool: every request succeeded,all ok,{'ok': 12120},PASS
+http,run0 sync_threadpool: request ids unique,True,True,PASS
+http,run0 sync_threadpool: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run0 sync_threadpool: every client request is in the server log,subset,subset,PASS
+http,run0 sync_threadpool: server log ids unique,True,True,PASS
+http,run0 sync_threadpool: runtime reconciliation flag,True,True,PASS
+http,run0 sync_threadpool: runtime attempted equals raw rows,12120,12120,PASS
+http,run0 sync_threadpool: levels table equals values recomputed from raw requests,0,0,PASS
+http,run0 sync_threadpool: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run1 async_blocking: endpoints,6,6,PASS
+http,run1 async_blocking: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run1 async_blocking: sequential requests,1200,1200,PASS
+http,run1 async_blocking: requests per endpoint,1820,[1820],PASS
+http,run1 async_blocking: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run1 async_blocking: every request succeeded,all ok,{'ok': 12120},PASS
+http,run1 async_blocking: request ids unique,True,True,PASS
+http,run1 async_blocking: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run1 async_blocking: every client request is in the server log,subset,subset,PASS
+http,run1 async_blocking: server log ids unique,True,True,PASS
+http,run1 async_blocking: runtime reconciliation flag,True,True,PASS
+http,run1 async_blocking: runtime attempted equals raw rows,12120,12120,PASS
+http,run1 async_blocking: levels table equals values recomputed from raw requests,0,0,PASS
+http,run1 async_blocking: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run1 sync_threadpool: endpoints,6,6,PASS
+http,run1 sync_threadpool: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run1 sync_threadpool: sequential requests,1200,1200,PASS
+http,run1 sync_threadpool: requests per endpoint,1820,[1820],PASS
+http,run1 sync_threadpool: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run1 sync_threadpool: every request succeeded,all ok,{'ok': 12120},PASS
+http,run1 sync_threadpool: request ids unique,True,True,PASS
+http,run1 sync_threadpool: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run1 sync_threadpool: every client request is in the server log,subset,subset,PASS
+http,run1 sync_threadpool: server log ids unique,True,True,PASS
+http,run1 sync_threadpool: runtime reconciliation flag,True,True,PASS
+http,run1 sync_threadpool: runtime attempted equals raw rows,12120,12120,PASS
+http,run1 sync_threadpool: levels table equals values recomputed from raw requests,0,0,PASS
+http,run1 sync_threadpool: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run2 async_blocking: endpoints,6,6,PASS
+http,run2 async_blocking: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run2 async_blocking: sequential requests,1200,1200,PASS
+http,run2 async_blocking: requests per endpoint,1820,[1820],PASS
+http,run2 async_blocking: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run2 async_blocking: every request succeeded,all ok,{'ok': 12120},PASS
+http,run2 async_blocking: request ids unique,True,True,PASS
+http,run2 async_blocking: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run2 async_blocking: every client request is in the server log,subset,subset,PASS
+http,run2 async_blocking: server log ids unique,True,True,PASS
+http,run2 async_blocking: runtime reconciliation flag,True,True,PASS
+http,run2 async_blocking: runtime attempted equals raw rows,12120,12120,PASS
+http,run2 async_blocking: levels table equals values recomputed from raw requests,0,0,PASS
+http,run2 async_blocking: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run2 sync_threadpool: endpoints,6,6,PASS
+http,run2 sync_threadpool: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run2 sync_threadpool: sequential requests,1200,1200,PASS
+http,run2 sync_threadpool: requests per endpoint,1820,[1820],PASS
+http,run2 sync_threadpool: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run2 sync_threadpool: every request succeeded,all ok,{'ok': 12120},PASS
+http,run2 sync_threadpool: request ids unique,True,True,PASS
+http,run2 sync_threadpool: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run2 sync_threadpool: every client request is in the server log,subset,subset,PASS
+http,run2 sync_threadpool: server log ids unique,True,True,PASS
+http,run2 sync_threadpool: runtime reconciliation flag,True,True,PASS
+http,run2 sync_threadpool: runtime attempted equals raw rows,12120,12120,PASS
+http,run2 sync_threadpool: levels table equals values recomputed from raw requests,0,0,PASS
+http,run2 sync_threadpool: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run3 async_blocking: endpoints,6,6,PASS
+http,run3 async_blocking: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run3 async_blocking: sequential requests,1200,1200,PASS
+http,run3 async_blocking: requests per endpoint,1820,[1820],PASS
+http,run3 async_blocking: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run3 async_blocking: every request succeeded,all ok,{'ok': 12120},PASS
+http,run3 async_blocking: request ids unique,True,True,PASS
+http,run3 async_blocking: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run3 async_blocking: every client request is in the server log,subset,subset,PASS
+http,run3 async_blocking: server log ids unique,True,True,PASS
+http,run3 async_blocking: runtime reconciliation flag,True,True,PASS
+http,run3 async_blocking: runtime attempted equals raw rows,12120,12120,PASS
+http,run3 async_blocking: levels table equals values recomputed from raw requests,0,0,PASS
+http,run3 async_blocking: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run3 sync_threadpool: endpoints,6,6,PASS
+http,run3 sync_threadpool: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run3 sync_threadpool: sequential requests,1200,1200,PASS
+http,run3 sync_threadpool: requests per endpoint,1820,[1820],PASS
+http,run3 sync_threadpool: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run3 sync_threadpool: every request succeeded,all ok,{'ok': 12120},PASS
+http,run3 sync_threadpool: request ids unique,True,True,PASS
+http,run3 sync_threadpool: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run3 sync_threadpool: every client request is in the server log,subset,subset,PASS
+http,run3 sync_threadpool: server log ids unique,True,True,PASS
+http,run3 sync_threadpool: runtime reconciliation flag,True,True,PASS
+http,run3 sync_threadpool: runtime attempted equals raw rows,12120,12120,PASS
+http,run3 sync_threadpool: levels table equals values recomputed from raw requests,0,0,PASS
+http,run3 sync_threadpool: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run4 async_blocking: endpoints,6,6,PASS
+http,run4 async_blocking: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run4 async_blocking: sequential requests,1200,1200,PASS
+http,run4 async_blocking: requests per endpoint,1820,[1820],PASS
+http,run4 async_blocking: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run4 async_blocking: every request succeeded,all ok,{'ok': 12120},PASS
+http,run4 async_blocking: request ids unique,True,True,PASS
+http,run4 async_blocking: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run4 async_blocking: every client request is in the server log,subset,subset,PASS
+http,run4 async_blocking: server log ids unique,True,True,PASS
+http,run4 async_blocking: runtime reconciliation flag,True,True,PASS
+http,run4 async_blocking: runtime attempted equals raw rows,12120,12120,PASS
+http,run4 async_blocking: levels table equals values recomputed from raw requests,0,0,PASS
+http,run4 async_blocking: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,run4 sync_threadpool: endpoints,6,6,PASS
+http,run4 sync_threadpool: arithmetic 6 endpoints x 91 users x 20 requests,10920,10920,PASS
+http,run4 sync_threadpool: sequential requests,1200,1200,PASS
+http,run4 sync_threadpool: requests per endpoint,1820,[1820],PASS
+http,run4 sync_threadpool: requests per endpoint and level equal users x requests per user,level x 20,ok,PASS
+http,run4 sync_threadpool: every request succeeded,all ok,{'ok': 12120},PASS
+http,run4 sync_threadpool: request ids unique,True,True,PASS
+http,run4 sync_threadpool: server log rows equal requests plus warm-ups,12126,12126,PASS
+http,run4 sync_threadpool: every client request is in the server log,subset,subset,PASS
+http,run4 sync_threadpool: server log ids unique,True,True,PASS
+http,run4 sync_threadpool: runtime reconciliation flag,True,True,PASS
+http,run4 sync_threadpool: runtime attempted equals raw rows,12120,12120,PASS
+http,run4 sync_threadpool: levels table equals values recomputed from raw requests,0,0,PASS
+http,run4 sync_threadpool: wall time estimated from raw timestamps within 2% of recorded,0,0,PASS
+http,concurrency request totals identical across runs and modes,one distinct value,[10920],PASS
+http,closed-loop bound: throughput x mean latency / users never exceeds 1,<= 1,max 0.9963,PASS
+http,effective concurrency stays above 75% of nominal in every cell (users finish at different times),>= 0.75,min 0.792,PASS
+hybrid,number of runs equals manifest,5,5,PASS
+hybrid,run0: arithmetic 3 languages x (5 levels x 3 concurrencies x 1000 + 1000),48000,48000,PASS
+hybrid,run0: every request succeeded,all ok,{'ok': 48000},PASS
+hybrid,run0: request ids unique,True,True,PASS
+hybrid,run0: forced cells hold the configured request count,1000,[1000],PASS
+hybrid,run0: realized escalation equals the forced assignment in every cell,all exact,0,PASS
+hybrid,run0: flagged count equals round(p x n) in every cell,all equal,0,PASS
+hybrid,run0: natural cells carry no forced flag,True,True,PASS
+hybrid,run0: server log rows equal requests plus warm-ups,48006,48006,PASS
+hybrid,run0: every client request is in the server log,subset,subset,PASS
+hybrid,run0: runtime reconciliation flag,True,True,PASS
+hybrid,run0: cells table equals values recomputed from raw requests,0,0,PASS
+hybrid,run1: arithmetic 3 languages x (5 levels x 3 concurrencies x 1000 + 1000),48000,48000,PASS
+hybrid,run1: every request succeeded,all ok,{'ok': 48000},PASS
+hybrid,run1: request ids unique,True,True,PASS
+hybrid,run1: forced cells hold the configured request count,1000,[1000],PASS
+hybrid,run1: realized escalation equals the forced assignment in every cell,all exact,0,PASS
+hybrid,run1: flagged count equals round(p x n) in every cell,all equal,0,PASS
+hybrid,run1: natural cells carry no forced flag,True,True,PASS
+hybrid,run1: server log rows equal requests plus warm-ups,48006,48006,PASS
+hybrid,run1: every client request is in the server log,subset,subset,PASS
+hybrid,run1: runtime reconciliation flag,True,True,PASS
+hybrid,run1: cells table equals values recomputed from raw requests,0,0,PASS
+hybrid,run2: arithmetic 3 languages x (5 levels x 3 concurrencies x 1000 + 1000),48000,48000,PASS
+hybrid,run2: every request succeeded,all ok,{'ok': 48000},PASS
+hybrid,run2: request ids unique,True,True,PASS
+hybrid,run2: forced cells hold the configured request count,1000,[1000],PASS
+hybrid,run2: realized escalation equals the forced assignment in every cell,all exact,0,PASS
+hybrid,run2: flagged count equals round(p x n) in every cell,all equal,0,PASS
+hybrid,run2: natural cells carry no forced flag,True,True,PASS
+hybrid,run2: server log rows equal requests plus warm-ups,48006,48006,PASS
+hybrid,run2: every client request is in the server log,subset,subset,PASS
+hybrid,run2: runtime reconciliation flag,True,True,PASS
+hybrid,run2: cells table equals values recomputed from raw requests,0,0,PASS
+hybrid,run3: arithmetic 3 languages x (5 levels x 3 concurrencies x 1000 + 1000),48000,48000,PASS
+hybrid,run3: every request succeeded,all ok,{'ok': 48000},PASS
+hybrid,run3: request ids unique,True,True,PASS
+hybrid,run3: forced cells hold the configured request count,1000,[1000],PASS
+hybrid,run3: realized escalation equals the forced assignment in every cell,all exact,0,PASS
+hybrid,run3: flagged count equals round(p x n) in every cell,all equal,0,PASS
+hybrid,run3: natural cells carry no forced flag,True,True,PASS
+hybrid,run3: server log rows equal requests plus warm-ups,48006,48006,PASS
+hybrid,run3: every client request is in the server log,subset,subset,PASS
+hybrid,run3: runtime reconciliation flag,True,True,PASS
+hybrid,run3: cells table equals values recomputed from raw requests,0,0,PASS
+hybrid,run4: arithmetic 3 languages x (5 levels x 3 concurrencies x 1000 + 1000),48000,48000,PASS
+hybrid,run4: every request succeeded,all ok,{'ok': 48000},PASS
+hybrid,run4: request ids unique,True,True,PASS
+hybrid,run4: forced cells hold the configured request count,1000,[1000],PASS
+hybrid,run4: realized escalation equals the forced assignment in every cell,all exact,0,PASS
+hybrid,run4: flagged count equals round(p x n) in every cell,all equal,0,PASS
+hybrid,run4: natural cells carry no forced flag,True,True,PASS
+hybrid,run4: server log rows equal requests plus warm-ups,48006,48006,PASS
+hybrid,run4: every client request is in the server log,subset,subset,PASS
+hybrid,run4: runtime reconciliation flag,True,True,PASS
+hybrid,run4: cells table equals values recomputed from raw requests,0,0,PASS
+ablation,variant table rows (reference plus variants per language),21,21,PASS
+ablation,default variant file equals the main INT8 model in every language,all True,"{'ja': True, 'zh': True, 'ko': True}",PASS
+ablation,variant sentence rows,9000,9000,PASS
+ablation,variant sentence values are finite,True,True,PASS
+ablation,thread scaling rows,27000,27000,PASS
+ablation,thread scaling latencies finite and positive,True,True,PASS
+ablation,default-variant cosine agrees with the full fidelity audit (different samples) within 0.01,< 0.01,"{'ja': 4e-05, 'ko': 0.0003, 'zh': 0.00028}",PASS
+ablation,fidelity audit used the quoted sample size per language,1000,"{'ja': 1000, 'ko': 1000, 'zh': 1000}",PASS

@@ -19,3 +19,4 @@ fugashi
 unidic-lite
 jieba==0.42.1
 kiwipiepy==0.25.1
+statsmodelsstatsmodels==0.15.0

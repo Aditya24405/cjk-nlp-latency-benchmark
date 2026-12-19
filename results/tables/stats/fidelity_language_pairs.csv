@@ -1,0 +1,4 @@
+language_a,language_b,cliffs_delta_a_vs_b,p,p_holm,p_text,p_holm_text
+ja,zh,1.0,0.0,0.0,<1e-300,<1e-300
+ja,ko,0.9930019999999999,0.0,0.0,<1e-300,<1e-300
+zh,ko,-0.996086,0.0,0.0,<1e-300,<1e-300
