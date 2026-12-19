@@ -48,7 +48,7 @@
       "source_detail": "Anki decks: Core 2k/6k Optimized Japanese Vocabulary, JPDB 30k, core grammar deck",
       "tier1": "mecab",
       "hf_id": "izumi-lab/electra-small-japanese-discriminator",
-      "revision": "990fd69669ecae8d35e6321a07601c163cf56890",
+      "revision":"990fd69669ecae8d35e6321a07601c163cf56890",
       "onnx_fp32_path": "models/ja_electra_fp32.onnx",
       "onnx_int8_path": "models/ja_electra_int8.onnx"
     },

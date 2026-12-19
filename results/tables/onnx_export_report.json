@@ -1,0 +1,385 @@
+{
+  "generated_at_utc": "2026-12-18T21:41:17.267918+00:00",
+  "smoke_test": false,
+  "config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+  "quantization": {
+    "method": "dynamic",
+    "weight_type": "QInt8",
+    "onnx_opset": 14,
+    "per_channel": false,
+    "reduce_range": false,
+    "op_types_to_quantize": null,
+    "ort_graph_optimization": "ORT_ENABLE_ALL",
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "torch_version": "2.6.0+cu124",
+  "results": [
+    {
+      "language": "ja",
+      "source": "izumi-lab/electra-small-japanese-discriminator",
+      "revision": "990fd69669ecae8d35e6321a07601c163cf56890",
+      "outputs": [
+        "last_hidden_state",
+        "rtd_logits"
+      ],
+      "export_seconds": 0.7215663999959361,
+      "quantize_seconds": 2.0972938999984763,
+      "fp32": {
+        "path": "models\\ja_electra_fp32.onnx",
+        "exists": true,
+        "size_bytes": 55636003,
+        "size_mb": 53.059,
+        "sha256": "7bc7d1e14418be864cdecbb6f2047738b1e3c23e585b7a1e49926947eec17301",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1359,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 1,
+          "Concat": 48,
+          "Constant": 388,
+          "Div": 50,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 99,
+          "Mul": 52,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {},
+        "int8_initializer_count": 0,
+        "uint8_initializer_count": 0,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ],
+        "load_ms_first": 388.6879999990924,
+        "load_ms_median": 139.974900004745,
+        "load_ms_min": 135.5894999942393,
+        "load_ms_max": 388.6879999990924
+      },
+      "int8": {
+        "path": "models\\ja_electra_int8.onnx",
+        "exists": true,
+        "size_bytes": 14462540,
+        "size_mb": 13.793,
+        "sha256": "f32899480e1c6aca52c476c7681959b8c8eb047198a109c9df072a7db40b58fc",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1638,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 76,
+          "Concat": 48,
+          "Constant": 388,
+          "DequantizeLinear": 3,
+          "Div": 50,
+          "DynamicQuantizeLinear": 51,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 24,
+          "MatMulInteger": 75,
+          "Mul": 202,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {
+          "MatMulInteger": 75,
+          "DynamicQuantizeLinear": 51,
+          "DequantizeLinear": 3
+        },
+        "int8_initializer_count": 150,
+        "uint8_initializer_count": 6,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ],
+        "load_ms_first": 110.73680000117747,
+        "load_ms_median": 114.64439999690512,
+        "load_ms_min": 110.67229999753181,
+        "load_ms_max": 118.47499999566935
+      },
+      "size_ratio_int8_over_fp32": 0.2599492993772396,
+      "parity_sentences": 50,
+      "parity_max_abs_diff_hidden": 5.8710575103759766e-06,
+      "parity_max_abs_diff_logits": 2.2411346435546875e-05,
+      "int8_outputs_finite": true,
+      "has_quantized_matmul": true
+    },
+    {
+      "language": "zh",
+      "source": "hfl/chinese-electra-180g-small-discriminator",
+      "revision": "826a243f3f387450ef8d70de9c3d0706d8d8e924",
+      "outputs": [
+        "last_hidden_state",
+        "rtd_logits"
+      ],
+      "export_seconds": 0.7063811999978498,
+      "quantize_seconds": 2.9340836999981548,
+      "fp32": {
+        "path": "models\\zh_electra_fp32.onnx",
+        "exists": true,
+        "size_bytes": 49676323,
+        "size_mb": 47.375,
+        "sha256": "d66174683b99a2faf877a00d2f6fb1a8ff394efab3c1575a3b474201f5f9b625",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1359,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 1,
+          "Concat": 48,
+          "Constant": 388,
+          "Div": 50,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 99,
+          "Mul": 52,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {},
+        "int8_initializer_count": 0,
+        "uint8_initializer_count": 0,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ],
+        "load_ms_first": 336.1508000016329,
+        "load_ms_median": 134.83119999727933,
+        "load_ms_min": 129.342699998233,
+        "load_ms_max": 336.1508000016329
+      },
+      "int8": {
+        "path": "models\\zh_electra_int8.onnx",
+        "exists": true,
+        "size_bytes": 12972618,
+        "size_mb": 12.372,
+        "sha256": "afcd52f0862eb79aab83ba01d8d2f3d8a2d4864cbfb609ed4e3d087e6a15f63f",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1638,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 76,
+          "Concat": 48,
+          "Constant": 388,
+          "DequantizeLinear": 3,
+          "Div": 50,
+          "DynamicQuantizeLinear": 51,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 24,
+          "MatMulInteger": 75,
+          "Mul": 202,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {
+          "MatMulInteger": 75,
+          "DynamicQuantizeLinear": 51,
+          "DequantizeLinear": 3
+        },
+        "int8_initializer_count": 150,
+        "uint8_initializer_count": 6,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ],
+        "load_ms_first": 119.0502999961609,
+        "load_ms_median": 119.0502999961609,
+        "load_ms_min": 111.50180000549881,
+        "load_ms_max": 130.7371000002604
+      },
+      "size_ratio_int8_over_fp32": 0.26114287887209364,
+      "parity_sentences": 50,
+      "parity_max_abs_diff_hidden": 9.655952453613281e-06,
+      "parity_max_abs_diff_logits": 2.47955322265625e-05,
+      "int8_outputs_finite": true,
+      "has_quantized_matmul": true
+    },
+    {
+      "language": "ko",
+      "source": "monologg/koelectra-small-v3-discriminator",
+      "revision": "7488f8db0f208beff4a1f3f9bb3ed04650a89ed7",
+      "outputs": [
+        "last_hidden_state",
+        "rtd_logits"
+      ],
+      "export_seconds": 0.7227961999960826,
+      "quantize_seconds": 1.9860294999962207,
+      "fp32": {
+        "path": "models\\ko_electra_fp32.onnx",
+        "exists": true,
+        "size_bytes": 56778787,
+        "size_mb": 54.148,
+        "sha256": "4fa88cf827c7be0b352d7e94945a759df3fd91a0a6f7dffe0e7aa8dc015d3e48",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1359,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 1,
+          "Concat": 48,
+          "Constant": 388,
+          "Div": 50,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 99,
+          "Mul": 52,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {},
+        "int8_initializer_count": 0,
+        "uint8_initializer_count": 0,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ],
+        "load_ms_first": 356.75389999960316,
+        "load_ms_median": 140.56820000405423,
+        "load_ms_min": 129.38519999443088,
+        "load_ms_max": 356.75389999960316
+      },
+      "int8": {
+        "path": "models\\ko_electra_int8.onnx",
+        "exists": true,
+        "size_bytes": 14748234,
+        "size_mb": 14.065,
+        "sha256": "d205875ba8c3d8fb8bc3bd5db982e50ca6434dc85e4516352d0373f2486789e6",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1638,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 76,
+          "Concat": 48,
+          "Constant": 388,
+          "DequantizeLinear": 3,
+          "Div": 50,
+          "DynamicQuantizeLinear": 51,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 24,
+          "MatMulInteger": 75,
+          "Mul": 202,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {
+          "MatMulInteger": 75,
+          "DynamicQuantizeLinear": 51,
+          "DequantizeLinear": 3
+        },
+        "int8_initializer_count": 150,
+        "uint8_initializer_count": 6,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ],
+        "load_ms_first": 110.01820000092266,
+        "load_ms_median": 110.54030000377679,
+        "load_ms_min": 108.27630000130739,
+        "load_ms_max": 118.72679999942193
+      },
+      "size_ratio_int8_over_fp32": 0.2597490150678985,
+      "parity_sentences": 50,
+      "parity_max_abs_diff_hidden": 1.6957521438598633e-05,
+      "parity_max_abs_diff_logits": 2.6702880859375e-05,
+      "int8_outputs_finite": true,
+      "has_quantized_matmul": true
+    }
+  ],
+  "failures": []
+}

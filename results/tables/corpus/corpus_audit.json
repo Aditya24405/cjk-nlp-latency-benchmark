@@ -1,0 +1,336 @@
+{
+  "generated_at_utc": "2026-12-18T21:04:18.029339+00:00",
+  "smoke_test": false,
+  "config_sha256": "e7882edefc51439338f0af9482d7d7e19363bee08ec33c4aa406889643de6a2b",
+  "max_length": 128,
+  "total_sentences": 76998,
+  "hard_failures": 0,
+  "warnings": 0,
+  "checks": [
+    {
+      "check": "ja: sentence count == 25666",
+      "status": "PASS",
+      "detail": "found 25666"
+    },
+    {
+      "check": "ja: no missing values",
+      "status": "PASS",
+      "detail": "0 missing"
+    },
+    {
+      "check": "ja: no blank values",
+      "status": "PASS",
+      "detail": "0 blank"
+    },
+    {
+      "check": "ja: no exact duplicates",
+      "status": "PASS",
+      "detail": "0 exact duplicates"
+    },
+    {
+      "check": "ja: characters within [4, 80]",
+      "status": "PASS",
+      "detail": "0 outside bounds"
+    },
+    {
+      "check": "ja: no leading/trailing whitespace",
+      "status": "PASS",
+      "detail": "0 padded"
+    },
+    {
+      "check": "ja: no control/format characters",
+      "status": "PASS",
+      "detail": "0 affected"
+    },
+    {
+      "check": "ja: expected script dominates",
+      "status": "PASS",
+      "detail": "0 mismatching"
+    },
+    {
+      "check": "ja: no NFKC-normalized duplicates",
+      "status": "PASS",
+      "detail": "0 near-duplicates"
+    },
+    {
+      "check": "zh: sentence count == 25666",
+      "status": "PASS",
+      "detail": "found 25666"
+    },
+    {
+      "check": "zh: no missing values",
+      "status": "PASS",
+      "detail": "0 missing"
+    },
+    {
+      "check": "zh: no blank values",
+      "status": "PASS",
+      "detail": "0 blank"
+    },
+    {
+      "check": "zh: no exact duplicates",
+      "status": "PASS",
+      "detail": "0 exact duplicates"
+    },
+    {
+      "check": "zh: characters within [4, 80]",
+      "status": "PASS",
+      "detail": "0 outside bounds"
+    },
+    {
+      "check": "zh: no leading/trailing whitespace",
+      "status": "PASS",
+      "detail": "0 padded"
+    },
+    {
+      "check": "zh: no control/format characters",
+      "status": "PASS",
+      "detail": "0 affected"
+    },
+    {
+      "check": "zh: expected script dominates",
+      "status": "PASS",
+      "detail": "0 mismatching"
+    },
+    {
+      "check": "zh: no NFKC-normalized duplicates",
+      "status": "PASS",
+      "detail": "0 near-duplicates"
+    },
+    {
+      "check": "ko: sentence count == 25666",
+      "status": "PASS",
+      "detail": "found 25666"
+    },
+    {
+      "check": "ko: no missing values",
+      "status": "PASS",
+      "detail": "0 missing"
+    },
+    {
+      "check": "ko: no blank values",
+      "status": "PASS",
+      "detail": "0 blank"
+    },
+    {
+      "check": "ko: no exact duplicates",
+      "status": "PASS",
+      "detail": "0 exact duplicates"
+    },
+    {
+      "check": "ko: characters within [4, 80]",
+      "status": "PASS",
+      "detail": "0 outside bounds"
+    },
+    {
+      "check": "ko: no leading/trailing whitespace",
+      "status": "PASS",
+      "detail": "0 padded"
+    },
+    {
+      "check": "ko: no control/format characters",
+      "status": "PASS",
+      "detail": "0 affected"
+    },
+    {
+      "check": "ko: expected script dominates",
+      "status": "PASS",
+      "detail": "0 mismatching"
+    },
+    {
+      "check": "ko: no NFKC-normalized duplicates",
+      "status": "PASS",
+      "detail": "0 near-duplicates"
+    },
+    {
+      "check": "total sentence count == 76998",
+      "status": "PASS",
+      "detail": "found 76998"
+    },
+    {
+      "check": "no identical sentence shared across languages",
+      "status": "PASS",
+      "detail": "0 shared"
+    },
+    {
+      "check": "unique sentences across all languages == 76998",
+      "status": "PASS",
+      "detail": "found 76998"
+    },
+    {
+      "check": "both source families present (anki and opus-100)",
+      "status": "PASS",
+      "detail": "sources: ['anki', 'opus-100']"
+    }
+  ],
+  "per_language": [
+    {
+      "language": "ja",
+      "source": "anki",
+      "tier1_analyzer": "mecab",
+      "tokenizer": "izumi-lab/electra-small-japanese-discriminator",
+      "tokenizer_class": "BertJapaneseTokenizer",
+      "special_tokens_per_sequence": 2,
+      "max_length": 128,
+      "n_sentences": 25666,
+      "missing_values": 0,
+      "blank_values": 0,
+      "values_with_outer_whitespace": 0,
+      "values_with_control_chars": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "chars_out_of_bounds": 0,
+      "script_mismatch": 0,
+      "truncated_count": 0,
+      "truncated_pct": 0.0,
+      "exactly_at_max_length_count": 0,
+      "mean_punct_share_pct": 5.876807300724556,
+      "mean_latin_share_pct": 0.21139359734536128,
+      "file_sha256": "b0e7dc2aeefb095a7ba95695caed41cb657f02e4087614dd51de138af89d3d90",
+      "char_n": 25666,
+      "char_mean": 15.135354165043248,
+      "char_median": 14.0,
+      "char_sd": 8.858323320839114,
+      "char_min": 4.0,
+      "char_p95": 31.0,
+      "char_p99": 53.0,
+      "char_max": 80.0,
+      "tier1_tokens_n": 25666,
+      "tier1_tokens_mean": 9.18288786721733,
+      "tier1_tokens_median": 9.0,
+      "tier1_tokens_sd": 5.395070028260041,
+      "tier1_tokens_min": 1.0,
+      "tier1_tokens_p95": 19.0,
+      "tier1_tokens_p99": 31.0,
+      "tier1_tokens_max": 59.0,
+      "subword_with_special_n": 25666,
+      "subword_with_special_mean": 12.021779786487961,
+      "subword_with_special_median": 11.0,
+      "subword_with_special_sd": 5.687952909712893,
+      "subword_with_special_min": 3.0,
+      "subword_with_special_p95": 22.0,
+      "subword_with_special_p99": 35.0,
+      "subword_with_special_max": 68.0,
+      "subword_content_n": 25666,
+      "subword_content_mean": 10.021779786487961,
+      "subword_content_median": 9.0,
+      "subword_content_sd": 5.687952909712893,
+      "subword_content_min": 1.0,
+      "subword_content_p95": 20.0,
+      "subword_content_p99": 33.0,
+      "subword_content_max": 66.0
+    },
+    {
+      "language": "zh",
+      "source": "opus-100",
+      "tier1_analyzer": "jieba",
+      "tokenizer": "hfl/chinese-electra-180g-small-discriminator",
+      "tokenizer_class": "ElectraTokenizerFast",
+      "special_tokens_per_sequence": 2,
+      "max_length": 128,
+      "n_sentences": 25666,
+      "missing_values": 0,
+      "blank_values": 0,
+      "values_with_outer_whitespace": 0,
+      "values_with_control_chars": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "chars_out_of_bounds": 0,
+      "script_mismatch": 0,
+      "truncated_count": 0,
+      "truncated_pct": 0.0,
+      "exactly_at_max_length_count": 0,
+      "mean_punct_share_pct": 8.987720304407896,
+      "mean_latin_share_pct": 1.4150149692266836,
+      "file_sha256": "5267361eefe08b5a5a289333bf44c75bac4cb5504ee01d633553eaa5bf497d21",
+      "char_n": 25666,
+      "char_mean": 24.959323618795292,
+      "char_median": 17.0,
+      "char_sd": 19.967260885288542,
+      "char_min": 4.0,
+      "char_p95": 67.0,
+      "char_p99": 77.0,
+      "char_max": 80.0,
+      "tier1_tokens_n": 25666,
+      "tier1_tokens_mean": 14.380386503545546,
+      "tier1_tokens_median": 10.0,
+      "tier1_tokens_sd": 11.125921990336048,
+      "tier1_tokens_min": 1.0,
+      "tier1_tokens_p95": 38.0,
+      "tier1_tokens_p99": 44.0,
+      "tier1_tokens_max": 57.0,
+      "subword_with_special_n": 25666,
+      "subword_with_special_mean": 25.718577105898856,
+      "subword_with_special_median": 18.0,
+      "subword_with_special_sd": 19.231873628805356,
+      "subword_with_special_min": 4.0,
+      "subword_with_special_p95": 66.0,
+      "subword_with_special_p99": 77.0,
+      "subword_with_special_max": 82.0,
+      "subword_content_n": 25666,
+      "subword_content_mean": 23.718577105898856,
+      "subword_content_median": 16.0,
+      "subword_content_sd": 19.231873628805356,
+      "subword_content_min": 2.0,
+      "subword_content_p95": 64.0,
+      "subword_content_p99": 75.0,
+      "subword_content_max": 80.0
+    },
+    {
+      "language": "ko",
+      "source": "opus-100",
+      "tier1_analyzer": "kiwi",
+      "tokenizer": "monologg/koelectra-small-v3-discriminator",
+      "tokenizer_class": "ElectraTokenizerFast",
+      "special_tokens_per_sequence": 2,
+      "max_length": 128,
+      "n_sentences": 25666,
+      "missing_values": 0,
+      "blank_values": 0,
+      "values_with_outer_whitespace": 0,
+      "values_with_control_chars": 0,
+      "exact_duplicates": 0,
+      "normalized_duplicates": 0,
+      "chars_out_of_bounds": 0,
+      "script_mismatch": 0,
+      "truncated_count": 0,
+      "truncated_pct": 0.0,
+      "exactly_at_max_length_count": 0,
+      "mean_punct_share_pct": 7.1758529761531,
+      "mean_latin_share_pct": 0.9072605607284477,
+      "file_sha256": "fd1d8a98457e7bf21fc77df15b78d4b5358a4894d6238b568d25d04cbd44412c",
+      "char_n": 25666,
+      "char_mean": 17.616145873918803,
+      "char_median": 14.0,
+      "char_sd": 12.489612702123681,
+      "char_min": 4.0,
+      "char_p95": 43.0,
+      "char_p99": 66.0,
+      "char_max": 80.0,
+      "tier1_tokens_n": 25666,
+      "tier1_tokens_mean": 10.453518273201901,
+      "tier1_tokens_median": 9.0,
+      "tier1_tokens_sd": 6.975085905551829,
+      "tier1_tokens_min": 1.0,
+      "tier1_tokens_p95": 24.0,
+      "tier1_tokens_p99": 37.0,
+      "tier1_tokens_max": 54.0,
+      "subword_with_special_n": 25666,
+      "subword_with_special_mean": 11.916465362736695,
+      "subword_with_special_median": 10.0,
+      "subword_with_special_sd": 6.687884320013077,
+      "subword_with_special_min": 3.0,
+      "subword_with_special_p95": 26.0,
+      "subword_with_special_p99": 38.0,
+      "subword_with_special_max": 51.0,
+      "subword_content_n": 25666,
+      "subword_content_mean": 9.916465362736695,
+      "subword_content_median": 8.0,
+      "subword_content_sd": 6.687884320013077,
+      "subword_content_min": 1.0,
+      "subword_content_p95": 24.0,
+      "subword_content_p99": 36.0,
+      "subword_content_max": 49.0
+    }
+  ]
+}

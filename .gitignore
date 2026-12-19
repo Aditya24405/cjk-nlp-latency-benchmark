@@ -2,7 +2,11 @@
 __pycache__/
 *.pyc
 models/
-results/
+results/*
+!results/raw/
+!results/tables/
+!results/logs/
+!results/env_manifest.json
 data/processed/ja_*.csv
 data/raw/
 *.apkg

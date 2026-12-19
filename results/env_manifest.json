@@ -1,0 +1,542 @@
+{
+  "captured_at_utc": "2026-12-18T21:41:18.180846+00:00",
+  "smoke_test": false,
+  "config_path": "config/benchmark_config.json",
+  "config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+  "os": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "10",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "python_executable": "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+    "python_implementation": "CPython",
+    "windows_ver": "Microsoft Windows [Version 10.0.26300.10251]",
+    "windows_power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
+  },
+  "cpu": {
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "physical_cores": 14,
+    "logical_cores": 20,
+    "ram_total_gb": 23.73,
+    "freq_current_mhz": 2600.0,
+    "freq_min_mhz": 0.0,
+    "freq_max_mhz": 2600.0,
+    "battery": {
+      "percent": 76,
+      "power_plugged": true
+    },
+    "brand_raw": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "hz_advertised": "2.8030 GHz",
+    "isa_flags_relevant": [
+      "avx",
+      "avx2",
+      "f16c",
+      "fma",
+      "sse4_1",
+      "sse4_2"
+    ],
+    "avx_vnni_flag_present": false,
+    "avx512_flag_present": false
+  },
+  "gpu": {
+    "torch_cuda_available": false,
+    "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 621.47, P8, 210 MHz, 3105 MHz, 405 MHz, 36.03, 1.84 W, [N/A], 8188 MiB",
+    "nvml_device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "nvml_driver_version": "621.47"
+  },
+  "torch": {
+    "installed": true,
+    "version": "2.6.0+cu124",
+    "cuda_runtime_version": "12.4",
+    "cuda_available": true,
+    "cudnn_version": 90100,
+    "cudnn_enabled": true,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": false,
+    "tf32_matmul_allowed": false,
+    "tf32_cudnn_allowed": true,
+    "float32_matmul_precision": "highest",
+    "default_dtype": "torch.float32",
+    "num_threads": 14,
+    "num_interop_threads": 14,
+    "deterministic_algorithms": false,
+    "autocast_cuda_enabled": false,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "compute_capability": "8.9",
+    "total_memory_gb": 8.0,
+    "multi_processor_count": 24,
+    "bf16_supported": true
+  },
+  "onnxruntime": {
+    "installed": true,
+    "version": "1.23.2",
+    "device": "GPU",
+    "available_providers": [
+      "TensorrtExecutionProvider",
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "build_info": "ORT Build Info: git-branch=HEAD, git-commit-id=a83fc4d58c, build type=Release"
+  },
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.48.3",
+    "tokenizers": "0.21.4",
+    "onnx": "1.23.2",
+    "onnxruntime": "NOT_INSTALLED",
+    "onnxruntime-gpu": "1.23.2",
+    "fastapi": "0.162.5",
+    "uvicorn": "0.54.0",
+    "httpx": "0.29.0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.15.0",
+    "pyarrow": "25.0.1",
+    "psutil": "7.2.2",
+    "nvidia-ml-py": "13.620.70",
+    "py-cpuinfo": "9.0.0",
+    "matplotlib": "3.10.9",
+    "datasets": "5.0.1",
+    "huggingface-hub": "0.36.2",
+    "fugashi": "1.5.2",
+    "unidic-lite": "1.0.8",
+    "jieba": "0.42.1",
+    "kiwipiepy": "0.25.1"
+  },
+  "process": {
+    "pid": 24600,
+    "cpu_count_os": 20,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "nice": 32,
+    "env_vars": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null,
+      "NUMEXPR_NUM_THREADS": null,
+      "OMP_WAIT_POLICY": null,
+      "KMP_AFFINITY": null,
+      "KMP_BLOCKTIME": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "CUDA_LAUNCH_BLOCKING": null,
+      "PYTHONHASHSEED": null,
+      "TOKENIZERS_PARALLELISM": null
+    }
+  },
+  "git": {
+    "commit": "2d6ac0464d2d6f6c10d388826514cbb58b942e79",
+    "branch": "rebuild-v2",
+    "dirty_files": "M .gitignore\n M config/benchmark_config.json\n M requirements.txt\n M scripts/setup_env.ps1\n M src/data/build_ja_corpus.py\n M src/data/corpus_audit.py\n M src/utils/capture_env.py\n M src/utils/common.py\n?? data/processed/.gitkeep\n?? src/fidelity/"
+  },
+  "experiment_settings": {
+    "seed": 42,
+    "max_length": 128,
+    "batch_size": 1,
+    "warmup": {
+      "local_iterations": 20,
+      "http_requests_per_run": 1
+    },
+    "repeats": {
+      "independent_runs": 5,
+      "tail_latency_runs": 10
+    },
+    "threads": {
+      "omp_num_threads": 14,
+      "torch_intra_op": 14,
+      "ort_intra_op": 14,
+      "ort_inter_op": 1,
+      "os_affinity": "none"
+    },
+    "precision_declared": {
+      "pytorch_cuda": "fp32",
+      "autocast": false,
+      "tf32_matmul": false,
+      "tf32_cudnn": null
+    },
+    "quantization_declared": {
+      "method": "dynamic",
+      "weight_type": "QInt8",
+      "onnx_opset": 14,
+      "per_channel": false,
+      "reduce_range": false,
+      "op_types_to_quantize": null,
+      "ort_graph_optimization": "ORT_ENABLE_ALL",
+      "execution_provider": "CPUExecutionProvider"
+    },
+    "concurrency": {
+      "levels": [
+        1,
+        5,
+        10,
+        25,
+        50
+      ],
+      "requests_per_user": 20,
+      "uvicorn_workers": 1
+    },
+    "hybrid": {
+      "escalation_levels": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "requests_per_level": 1000
+    },
+    "corpus": {
+      "expected_per_language": 25666,
+      "expected_total": 76998,
+      "min_chars": 4,
+      "max_chars": 80,
+      "text_column": "text",
+      "sampling_seed": 42
+    }
+  },
+  "hf_model_revisions": {
+    "ja": {
+      "hf_id": "izumi-lab/electra-small-japanese-discriminator",
+      "pinned_revision": "990fd69669ecae8d35e6321a07601c163cf56890",
+      "resolved_sha": "990fd69669ecae8d35e6321a07601c163cf56890",
+      "last_modified": "2026-05-16 09:00:32+00:00",
+      "status": "RESOLVED"
+    },
+    "zh": {
+      "hf_id": "hfl/chinese-electra-180g-small-discriminator",
+      "pinned_revision": "826a243f3f387450ef8d70de9c3d0706d8d8e924",
+      "resolved_sha": "826a243f3f387450ef8d70de9c3d0706d8d8e924",
+      "last_modified": "2022-11-25 02:46:56+00:00",
+      "status": "RESOLVED"
+    },
+    "ko": {
+      "hf_id": "monologg/koelectra-small-v3-discriminator",
+      "pinned_revision": "7488f8db0f208beff4a1f3f9bb3ed04650a89ed7",
+      "resolved_sha": "7488f8db0f208beff4a1f3f9bb3ed04650a89ed7",
+      "last_modified": "2020-12-26 16:24:33+00:00",
+      "status": "RESOLVED"
+    }
+  },
+  "onnx_models": {
+    "ja": {
+      "fp32": {
+        "path": "models\\ja_electra_fp32.onnx",
+        "exists": true,
+        "size_bytes": 55636003,
+        "size_mb": 53.059,
+        "sha256": "7bc7d1e14418be864cdecbb6f2047738b1e3c23e585b7a1e49926947eec17301",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1359,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 1,
+          "Concat": 48,
+          "Constant": 388,
+          "Div": 50,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 99,
+          "Mul": 52,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {},
+        "int8_initializer_count": 0,
+        "uint8_initializer_count": 0,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ]
+      },
+      "int8": {
+        "path": "models\\ja_electra_int8.onnx",
+        "exists": true,
+        "size_bytes": 14462540,
+        "size_mb": 13.793,
+        "sha256": "f32899480e1c6aca52c476c7681959b8c8eb047198a109c9df072a7db40b58fc",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1638,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 76,
+          "Concat": 48,
+          "Constant": 388,
+          "DequantizeLinear": 3,
+          "Div": 50,
+          "DynamicQuantizeLinear": 51,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 24,
+          "MatMulInteger": 75,
+          "Mul": 202,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {
+          "MatMulInteger": 75,
+          "DynamicQuantizeLinear": 51,
+          "DequantizeLinear": 3
+        },
+        "int8_initializer_count": 150,
+        "uint8_initializer_count": 6,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ]
+      }
+    },
+    "zh": {
+      "fp32": {
+        "path": "models\\zh_electra_fp32.onnx",
+        "exists": true,
+        "size_bytes": 49676323,
+        "size_mb": 47.375,
+        "sha256": "d66174683b99a2faf877a00d2f6fb1a8ff394efab3c1575a3b474201f5f9b625",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1359,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 1,
+          "Concat": 48,
+          "Constant": 388,
+          "Div": 50,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 99,
+          "Mul": 52,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {},
+        "int8_initializer_count": 0,
+        "uint8_initializer_count": 0,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ]
+      },
+      "int8": {
+        "path": "models\\zh_electra_int8.onnx",
+        "exists": true,
+        "size_bytes": 12972618,
+        "size_mb": 12.372,
+        "sha256": "afcd52f0862eb79aab83ba01d8d2f3d8a2d4864cbfb609ed4e3d087e6a15f63f",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1638,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 76,
+          "Concat": 48,
+          "Constant": 388,
+          "DequantizeLinear": 3,
+          "Div": 50,
+          "DynamicQuantizeLinear": 51,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 24,
+          "MatMulInteger": 75,
+          "Mul": 202,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {
+          "MatMulInteger": 75,
+          "DynamicQuantizeLinear": 51,
+          "DequantizeLinear": 3
+        },
+        "int8_initializer_count": 150,
+        "uint8_initializer_count": 6,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ]
+      }
+    },
+    "ko": {
+      "fp32": {
+        "path": "models\\ko_electra_fp32.onnx",
+        "exists": true,
+        "size_bytes": 56778787,
+        "size_mb": 54.148,
+        "sha256": "4fa88cf827c7be0b352d7e94945a759df3fd91a0a6f7dffe0e7aa8dc015d3e48",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1359,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 1,
+          "Concat": 48,
+          "Constant": 388,
+          "Div": 50,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 99,
+          "Mul": 52,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {},
+        "int8_initializer_count": 0,
+        "uint8_initializer_count": 0,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ]
+      },
+      "int8": {
+        "path": "models\\ko_electra_int8.onnx",
+        "exists": true,
+        "size_bytes": 14748234,
+        "size_mb": 14.065,
+        "sha256": "d205875ba8c3d8fb8bc3bd5db982e50ca6434dc85e4516352d0373f2486789e6",
+        "opset_imports": {
+          "ai.onnx": 14
+        },
+        "node_count": 1638,
+        "op_type_counts": {
+          "Add": 176,
+          "Cast": 76,
+          "Concat": 48,
+          "Constant": 388,
+          "DequantizeLinear": 3,
+          "Div": 50,
+          "DynamicQuantizeLinear": 51,
+          "Erf": 13,
+          "Gather": 100,
+          "MatMul": 24,
+          "MatMulInteger": 75,
+          "Mul": 202,
+          "Pow": 25,
+          "ReduceMean": 50,
+          "Reshape": 48,
+          "Shape": 97,
+          "Slice": 1,
+          "Softmax": 12,
+          "Sqrt": 25,
+          "Squeeze": 1,
+          "Sub": 26,
+          "Transpose": 48,
+          "Unsqueeze": 99
+        },
+        "quantized_op_counts": {
+          "MatMulInteger": 75,
+          "DynamicQuantizeLinear": 51,
+          "DequantizeLinear": 3
+        },
+        "int8_initializer_count": 150,
+        "uint8_initializer_count": 6,
+        "input_names": [
+          "input_ids",
+          "attention_mask",
+          "token_type_ids"
+        ],
+        "output_names": [
+          "last_hidden_state",
+          "rtd_logits"
+        ]
+      }
+    }
+  },
+  "warnings": []
+}

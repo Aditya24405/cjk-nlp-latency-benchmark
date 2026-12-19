@@ -1,0 +1,68 @@
+{
+  "threads": {
+    "torch_inter_op": 1
+  },
+  "local": {
+    "sample_size": 2000,
+    "backends": ["tier1", "torch_cuda_fp32", "torch_cpu_fp32", "onnx_fp32_cpu", "onnx_int8_cpu"],
+    "smoke_sample_size": 24,
+    "smoke_warmup": 3
+  },
+  "serving": {
+    "host": "127.0.0.1",
+    "tier2_backend": "onnx_int8_cpu",
+    "handler_modes": ["async_blocking", "sync_threadpool"],
+    "client_timeout_s": 30,
+    "startup_timeout_s": 240,
+    "sequential_requests": 200,
+    "pool_size": 2000,
+    "max_connections": 200,
+    "smoke": {
+      "levels": [1, 3],
+      "requests_per_user": 4,
+      "sequential_requests": 10,
+      "pool_size": 40,
+      "startup_timeout_s": 120
+    }
+  },
+  "hybrid_policy": {
+    "handler_mode": "async_blocking",
+    "concurrency_levels": [1, 10, 25],
+    "length_trigger_percentile": 75,
+    "natural_requests": 1000,
+    "smoke": {
+      "escalation_levels": [0.0, 0.5, 1.0],
+      "requests_per_level": 20,
+      "concurrency_levels": [1, 3],
+      "natural_requests": 20
+    }
+  },
+  "ablation": {
+    "thread_counts": [1, 2, 4, 8, 14],
+    "thread_repeats": 3,
+    "latency_sentences": 300,
+    "fidelity_sentences": 500,
+    "load_repeats": 5,
+    "rtd_threshold": 0.5,
+    "int8_variants": [
+      {"name": "default", "per_channel": false, "reduce_range": false, "exclude": null},
+      {"name": "reduce_range", "per_channel": false, "reduce_range": true, "exclude": null},
+      {"name": "per_channel", "per_channel": true, "reduce_range": false, "exclude": null},
+      {"name": "per_channel_reduce_range", "per_channel": true, "reduce_range": true, "exclude": null},
+      {"name": "exclude_ffn_out", "per_channel": false, "reduce_range": false, "exclude": "ffn_out"},
+      {"name": "per_channel_exclude_ffn_out", "per_channel": true, "reduce_range": false, "exclude": "ffn_out"}
+    ],
+    "smoke": {
+      "thread_counts": [1, 2],
+      "thread_repeats": 1,
+      "latency_sentences": 12,
+      "fidelity_sentences": 24,
+      "load_repeats": 2
+    }
+  },
+  "run": {
+    "idle_cpu_percent_max": 20,
+    "idle_check_seconds": 3,
+    "cooldown_seconds": 30
+  }
+}

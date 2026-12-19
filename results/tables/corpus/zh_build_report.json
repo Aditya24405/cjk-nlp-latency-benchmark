@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-18T21:03:08.405363+00:00",
+  "language": "zh",
+  "seed": 42,
+  "target": 25666,
+  "bounds_chars": [
+    4,
+    80
+  ],
+  "pool_input_rows": 25666,
+  "pool_dropped": {
+    "rejected_filters": 961,
+    "near_duplicate": 40,
+    "shared_with_excluded": 0
+  },
+  "pool_kept": 24665,
+  "topup_scanned": 1000000,
+  "topup_taken": 1001,
+  "output_rows": 25666,
+  "output_unique": 25666,
+  "excluded_files": [
+    "data\\processed\\ja_25666.csv"
+  ],
+  "pool_sha256": "7e6c548680571ec699a5806fc4a15916a7be8a62cd1427aaa5b47905c2111557",
+  "output_sha256": "5267361eefe08b5a5a289333bf44c75bac4cb5504ee01d633553eaa5bf497d21"
+}

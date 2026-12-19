@@ -1,0 +1,32 @@
+check,status,detail
+ja: sentence count == 25666,PASS,found 25666
+ja: no missing values,PASS,0 missing
+ja: no blank values,PASS,0 blank
+ja: no exact duplicates,PASS,0 exact duplicates
+"ja: characters within [4, 80]",PASS,0 outside bounds
+ja: no leading/trailing whitespace,PASS,0 padded
+ja: no control/format characters,PASS,0 affected
+ja: expected script dominates,PASS,0 mismatching
+ja: no NFKC-normalized duplicates,PASS,0 near-duplicates
+zh: sentence count == 25666,PASS,found 25666
+zh: no missing values,PASS,0 missing
+zh: no blank values,PASS,0 blank
+zh: no exact duplicates,PASS,0 exact duplicates
+"zh: characters within [4, 80]",PASS,0 outside bounds
+zh: no leading/trailing whitespace,PASS,0 padded
+zh: no control/format characters,PASS,0 affected
+zh: expected script dominates,PASS,0 mismatching
+zh: no NFKC-normalized duplicates,PASS,0 near-duplicates
+ko: sentence count == 25666,PASS,found 25666
+ko: no missing values,PASS,0 missing
+ko: no blank values,PASS,0 blank
+ko: no exact duplicates,PASS,0 exact duplicates
+"ko: characters within [4, 80]",PASS,0 outside bounds
+ko: no leading/trailing whitespace,PASS,0 padded
+ko: no control/format characters,PASS,0 affected
+ko: expected script dominates,PASS,0 mismatching
+ko: no NFKC-normalized duplicates,PASS,0 near-duplicates
+total sentence count == 76998,PASS,found 76998
+no identical sentence shared across languages,PASS,0 shared
+unique sentences across all languages == 76998,PASS,found 76998
+both source families present (anki and opus-100),PASS,"sources: ['anki', 'opus-100']"

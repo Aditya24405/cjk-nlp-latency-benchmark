@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-12-18T21:01:58.818348+00:00",
+  "seed": 42,
+  "target": 25666,
+  "bounds_chars": [
+    4,
+    80
+  ],
+  "inner_spaces_removed": true,
+  "pool_input_rows": 25666,
+  "pool_dropped_out_of_bounds_or_non_japanese": 1104,
+  "pool_dropped_duplicates_after_cleaning": 1746,
+  "pool_kept": 22816,
+  "topup_scanned": 1000000,
+  "topup_taken": 2850,
+  "output_rows": 25666,
+  "output_unique": 25666,
+  "rows_by_source": {
+    "Japanese Core Vocab.txt": 20821,
+    "Helsinki-NLP/opus-100 en-ja (train)": 2850,
+    "Core 2k_6k Optimized Japanese Vocabulary with Sound Part 01.txt": 1995
+  },
+  "pool_sha256": "1b55905bdba6989b59e3e0083d507f2d8ca4d1546e30e94467ca09b6217a850f",
+  "output_sha256": "b0e7dc2aeefb095a7ba95695caed41cb657f02e4087614dd51de138af89d3d90"
+}

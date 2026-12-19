@@ -125,6 +125,12 @@ def cpu_info() -> dict[str, Any]:
 
 def gpu_info() -> dict[str, Any]:
     info: dict[str, Any] = {"torch_cuda_available": False}
+    try:
+        import torch
+
+        info["torch_cuda_available"] = bool(torch.cuda.is_available())
+    except Exception as exc:
+        info["torch_import_error"] = f"{type(exc).__name__}: {exc}"
     info["nvidia_smi"] = run_cmd(
         [
             "nvidia-smi",
