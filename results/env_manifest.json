@@ -1,5 +1,5 @@
 {
-  "captured_at_utc": "2026-12-18T21:41:18.180846+00:00",
+  "captured_at_utc": "2026-12-19T17:35:53.291998+00:00",
   "smoke_test": false,
   "config_path": "config/benchmark_config.json",
   "config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
@@ -10,7 +10,7 @@
     "version": "10.0.26300",
     "machine": "AMD64",
     "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
-    "python_executable": "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+    "python_executable": "C:\\Users\\LOQ\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
     "python_implementation": "CPython",
     "windows_ver": "Microsoft Windows [Version 10.0.26300.10251]",
     "windows_power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)"
@@ -24,32 +24,20 @@
     "freq_min_mhz": 0.0,
     "freq_max_mhz": 2600.0,
     "battery": {
-      "percent": 76,
+      "percent": 80,
       "power_plugged": true
     },
-    "brand_raw": "13th Gen Intel(R) Core(TM) i7-13650HX",
-    "hz_advertised": "2.8030 GHz",
-    "isa_flags_relevant": [
-      "avx",
-      "avx2",
-      "f16c",
-      "fma",
-      "sse4_1",
-      "sse4_2"
-    ],
-    "avx_vnni_flag_present": false,
-    "avx512_flag_present": false
+    "cpuinfo_error": "ModuleNotFoundError: No module named 'cpuinfo'"
   },
   "gpu": {
-    "torch_cuda_available": false,
-    "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 621.47, P8, 210 MHz, 3105 MHz, 405 MHz, 36.03, 1.84 W, [N/A], 8188 MiB",
-    "nvml_device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
-    "nvml_driver_version": "621.47"
+    "torch_cuda_available": true,
+    "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 621.47, P8, 210 MHz, 3105 MHz, 405 MHz, 35.54, 2.05 W, [N/A], 8188 MiB",
+    "nvml_error": "ModuleNotFoundError: No module named 'pynvml'"
   },
   "torch": {
     "installed": true,
-    "version": "2.6.0+cu124",
-    "cuda_runtime_version": "12.4",
+    "version": "2.5.1+cu121",
+    "cuda_runtime_version": "12.1",
     "cuda_available": true,
     "cudnn_version": 90100,
     "cudnn_enabled": true,
@@ -72,34 +60,33 @@
   "onnxruntime": {
     "installed": true,
     "version": "1.23.2",
-    "device": "GPU",
+    "device": "CPU",
     "available_providers": [
-      "TensorrtExecutionProvider",
-      "CUDAExecutionProvider",
+      "AzureExecutionProvider",
       "CPUExecutionProvider"
     ],
     "build_info": "ORT Build Info: git-branch=HEAD, git-commit-id=a83fc4d58c, build type=Release"
   },
   "packages": {
-    "torch": "2.6.0+cu124",
+    "torch": "2.5.1+cu121",
     "transformers": "4.48.3",
     "tokenizers": "0.21.4",
     "onnx": "1.23.2",
-    "onnxruntime": "NOT_INSTALLED",
-    "onnxruntime-gpu": "1.23.2",
+    "onnxruntime": "1.23.2",
+    "onnxruntime-gpu": "NOT_INSTALLED",
     "fastapi": "0.162.5",
     "uvicorn": "0.54.0",
     "httpx": "0.29.0",
     "numpy": "2.2.6",
     "pandas": "2.3.3",
     "scipy": "1.15.3",
-    "statsmodels": "0.15.0",
+    "statsmodels": "NOT_INSTALLED",
     "pyarrow": "25.0.1",
     "psutil": "7.2.2",
-    "nvidia-ml-py": "13.620.70",
-    "py-cpuinfo": "9.0.0",
-    "matplotlib": "3.10.9",
-    "datasets": "5.0.1",
+    "nvidia-ml-py": "NOT_INSTALLED",
+    "py-cpuinfo": "NOT_INSTALLED",
+    "matplotlib": "3.10.8",
+    "datasets": "3.6.0",
     "huggingface-hub": "0.36.2",
     "fugashi": "1.5.2",
     "unidic-lite": "1.0.8",
@@ -107,7 +94,7 @@
     "kiwipiepy": "0.25.1"
   },
   "process": {
-    "pid": 24600,
+    "pid": 23456,
     "cpu_count_os": 20,
     "cpu_affinity": [
       0,
@@ -133,23 +120,23 @@
     ],
     "nice": 32,
     "env_vars": {
-      "OMP_NUM_THREADS": null,
-      "MKL_NUM_THREADS": null,
-      "OPENBLAS_NUM_THREADS": null,
-      "NUMEXPR_NUM_THREADS": null,
+      "OMP_NUM_THREADS": "14",
+      "MKL_NUM_THREADS": "14",
+      "OPENBLAS_NUM_THREADS": "14",
+      "NUMEXPR_NUM_THREADS": "14",
       "OMP_WAIT_POLICY": null,
       "KMP_AFFINITY": null,
       "KMP_BLOCKTIME": null,
       "CUDA_VISIBLE_DEVICES": null,
       "CUDA_LAUNCH_BLOCKING": null,
-      "PYTHONHASHSEED": null,
-      "TOKENIZERS_PARALLELISM": null
+      "PYTHONHASHSEED": "42",
+      "TOKENIZERS_PARALLELISM": "false"
     }
   },
   "git": {
-    "commit": "2d6ac0464d2d6f6c10d388826514cbb58b942e79",
+    "commit": "b0d17b929f1ae914b697be4cc6b30e67b8647730",
     "branch": "rebuild-v2",
-    "dirty_files": "M .gitignore\n M config/benchmark_config.json\n M requirements.txt\n M scripts/setup_env.ps1\n M src/data/build_ja_corpus.py\n M src/data/corpus_audit.py\n M src/utils/capture_env.py\n M src/utils/common.py\n?? data/processed/.gitkeep\n?? src/fidelity/"
+    "dirty_files": "?? results/logs/"
   },
   "experiment_settings": {
     "seed": 42,

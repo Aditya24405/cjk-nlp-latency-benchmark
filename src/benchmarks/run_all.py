@@ -13,6 +13,47 @@ PHASES = ["capture", "ablation", "local", "http", "hybrid"]
 PER_RUN_PHASES = ["local", "http", "hybrid"]
 
 
+TRACKED_PACKAGES = [
+    "torch",
+    "transformers",
+    "tokenizers",
+    "onnx",
+    "onnxruntime",
+    "onnxruntime-gpu",
+    "numpy",
+    "pandas",
+    "scipy",
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "huggingface-hub",
+    "fugashi",
+    "unidic-lite",
+    "ipadic",
+    "jieba",
+    "kiwipiepy",
+]
+
+
+def interpreter_state() -> dict[str, Any]:
+    import importlib.metadata as md
+
+    packages: dict[str, str | None] = {}
+    for name in TRACKED_PACKAGES:
+        try:
+            packages[name] = md.version(name)
+        except md.PackageNotFoundError:
+            packages[name] = None
+    return {
+        "executable": sys.executable,
+        "prefix": sys.prefix,
+        "base_prefix": sys.base_prefix,
+        "in_venv": sys.prefix != sys.base_prefix,
+        "python": sys.version,
+        "packages": packages,
+    }
+
+
 def git_state() -> dict[str, Any]:
     state: dict[str, Any] = {"commit": None, "branch": None, "dirty": None, "dirty_files": []}
     try:
@@ -61,6 +102,7 @@ def main() -> None:
     parser.add_argument("--allow-battery", action="store_true")
     parser.add_argument("--allow-busy", action="store_true")
     parser.add_argument("--keep-going", action="store_true")
+    parser.add_argument("--allow-system-python", action="store_true")
     parser.add_argument("--cooldown", type=float, default=None)
     args = parser.parse_args()
 
@@ -72,6 +114,12 @@ def main() -> None:
     cooldown = args.cooldown if args.cooldown is not None else (0.0 if smoke else float(cfg["run"]["cooldown_seconds"]))
     logs = rt.log_dir(smoke)
     manifest_dir = ensure_dir(rt.results_root(smoke) / "raw")
+    interp = interpreter_state()
+    if not interp["in_venv"] and not smoke and not args.allow_system_python:
+        print("FAIL: this Python is not a virtual environment")
+        print(f"  executable: {interp['executable']}")
+        print("Activate the project environment first: .\\.venv\\Scripts\\Activate.ps1")
+        sys.exit(2)
     git = git_state()
     power = rt.enforce_power(smoke, args.allow_battery)
     if args.require_clean_git and git["dirty"] and not smoke:
@@ -87,6 +135,7 @@ def main() -> None:
         "runs": runs,
         "languages": args.languages,
         "git": git,
+        "interpreter": interp,
         "power": power,
         "config_hashes": rt.config_hashes(args.config),
         "thread_env": {k: env[k] for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "TOKENIZERS_PARALLELISM", "PYTHONHASHSEED")},
