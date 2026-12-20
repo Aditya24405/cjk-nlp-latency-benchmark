@@ -1,0 +1,286 @@
+{
+  "started_utc": "2026-12-19T20:11:24.557962+00:00",
+  "run_id": 1,
+  "smoke_test": false,
+  "sizes": {
+    "sample_size": 2000,
+    "warmup": 20,
+    "runs": 5
+  },
+  "backends_requested": [
+    "tier1",
+    "torch_cuda_fp32",
+    "torch_cpu_fp32",
+    "onnx_fp32_cpu",
+    "onnx_int8_cpu"
+  ],
+  "env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "torch": {
+    "intra_threads": 14,
+    "inter_threads": 1,
+    "inter_error": null,
+    "tf32_matmul": false,
+    "tf32_cudnn": true,
+    "cudnn_benchmark": false,
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "config_hashes": {
+    "benchmark_config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+    "phases_config_sha256": "f6fecdbf9da241b69b47de2cb79fd75a20d9aa5a4d4d48d31f35cdd696320fc6"
+  },
+  "backend_order": {
+    "ja": [
+      "tier1",
+      "torch_cuda_fp32",
+      "onnx_fp32_cpu",
+      "onnx_int8_cpu",
+      "torch_cpu_fp32"
+    ],
+    "zh": [
+      "onnx_fp32_cpu",
+      "tier1",
+      "torch_cpu_fp32",
+      "onnx_int8_cpu",
+      "torch_cuda_fp32"
+    ],
+    "ko": [
+      "tier1",
+      "torch_cpu_fp32",
+      "onnx_int8_cpu",
+      "torch_cuda_fp32",
+      "onnx_fp32_cpu"
+    ]
+  },
+  "sample_sha256": {
+    "ja": "6f06a22bf7b3b6a6300c032e914a21e31b7fadc16bfdfaaa7d3ca66690f8a238",
+    "zh": "66eb1b5c3a1586597f8fee00f47b4a07f7cceccf6314eab392b1abc8794fefb9",
+    "ko": "6fb5630084acb489b612213e1600844f25ba8e27fbaef764b74a643bc6940c2d"
+  },
+  "blocks": [
+    {
+      "language": "ja",
+      "backend": "tier1",
+      "position": 0,
+      "seconds": 0.08691160000307718,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:11:26.315655+00:00",
+        "raw": "35.29, 210, 405, P8, 2.00, 4"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:11:26.446100+00:00",
+        "raw": "35.34, 210, 405, P8, 1.99, 0"
+      }
+    },
+    {
+      "language": "ja",
+      "backend": "torch_cuda_fp32",
+      "position": 1,
+      "seconds": 12.930085100000724,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:11:26.870269+00:00",
+        "raw": "35.40, 1890, 8001, P0, 2.00, 1"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:11:39.848099+00:00",
+        "raw": "38.33, 915, 6001, P4, 7.11, 38"
+      }
+    },
+    {
+      "language": "ja",
+      "backend": "onnx_fp32_cpu",
+      "position": 2,
+      "seconds": 5.080469400003494,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:11:40.137662+00:00",
+        "raw": "37.87, 825, 810, P5, 6.58, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:11:45.290751+00:00",
+        "raw": "38.04, 210, 405, P8, 2.58, 0"
+      }
+    },
+    {
+      "language": "ja",
+      "backend": "onnx_int8_cpu",
+      "position": 3,
+      "seconds": 2.910819199998514,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:11:45.480341+00:00",
+        "raw": "38.12, 210, 405, P8, 2.57, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:11:48.438239+00:00",
+        "raw": "38.47, 210, 405, P8, 2.10, 1"
+      }
+    },
+    {
+      "language": "ja",
+      "backend": "torch_cpu_fp32",
+      "position": 4,
+      "seconds": 21.54091680000056,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:11:48.531156+00:00",
+        "raw": "38.47, 210, 405, P8, 2.10, 1"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:12:10.111246+00:00",
+        "raw": "38.59, 210, 405, P8, 2.87, 4"
+      }
+    },
+    {
+      "language": "zh",
+      "backend": "onnx_fp32_cpu",
+      "position": 0,
+      "seconds": 6.2557444999984,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:12:10.428629+00:00",
+        "raw": "38.59, 210, 405, P8, 1.78, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:12:16.724601+00:00",
+        "raw": "39.25, 210, 405, P8, 2.88, 0"
+      }
+    },
+    {
+      "language": "zh",
+      "backend": "tier1",
+      "position": 1,
+      "seconds": 0.15408060000117985,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:12:17.132645+00:00",
+        "raw": "39.33, 210, 405, P8, 2.59, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:12:17.341490+00:00",
+        "raw": "39.33, 210, 405, P8, 2.34, 0"
+      }
+    },
+    {
+      "language": "zh",
+      "backend": "torch_cpu_fp32",
+      "position": 2,
+      "seconds": 23.693470599999273,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:12:17.901468+00:00",
+        "raw": "39.30, 210, 405, P8, 1.97, 3"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:12:41.650035+00:00",
+        "raw": "39.27, 210, 405, P8, 3.43, 4"
+      }
+    },
+    {
+      "language": "zh",
+      "backend": "onnx_int8_cpu",
+      "position": 3,
+      "seconds": 4.117857599998388,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:12:41.910102+00:00",
+        "raw": "39.30, 210, 405, P8, 1.72, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:12:46.075288+00:00",
+        "raw": "39.45, 210, 405, P8, 2.33, 3"
+      }
+    },
+    {
+      "language": "zh",
+      "backend": "torch_cuda_fp32",
+      "position": 4,
+      "seconds": 12.466003899997304,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:12:46.483425+00:00",
+        "raw": "39.53, 210, 405, P8, 2.22, 4"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:12:58.997633+00:00",
+        "raw": "40.79, 1140, 8001, P0, 9.76, 38"
+      }
+    },
+    {
+      "language": "ko",
+      "backend": "tier1",
+      "position": 0,
+      "seconds": 0.9452055000001565,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:12:59.755990+00:00",
+        "raw": "39.93, 915, 6001, P4, 7.95, 1"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:13:00.736818+00:00",
+        "raw": "38.96, 585, 810, P5, 4.08, 0"
+      }
+    },
+    {
+      "language": "ko",
+      "backend": "torch_cpu_fp32",
+      "position": 1,
+      "seconds": 21.327500999999756,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:13:01.121206+00:00",
+        "raw": "38.87, 435, 810, P5, 3.68, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:13:22.494256+00:00",
+        "raw": "39.30, 210, 405, P8, 3.39, 4"
+      }
+    },
+    {
+      "language": "ko",
+      "backend": "onnx_int8_cpu",
+      "position": 2,
+      "seconds": 2.7504951000009896,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:13:22.719488+00:00",
+        "raw": "39.30, 210, 405, P8, 3.18, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:13:25.525741+00:00",
+        "raw": "39.47, 210, 405, P8, 2.08, 0"
+      }
+    },
+    {
+      "language": "ko",
+      "backend": "torch_cuda_fp32",
+      "position": 3,
+      "seconds": 14.526852700000745,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:13:25.953792+00:00",
+        "raw": "39.50, 210, 405, P8, 2.04, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:13:40.522054+00:00",
+        "raw": "40.30, 915, 6001, P4, 7.00, 37"
+      }
+    },
+    {
+      "language": "ko",
+      "backend": "onnx_fp32_cpu",
+      "position": 4,
+      "seconds": 4.6081171999976505,
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:13:40.782639+00:00",
+        "raw": "39.96, 915, 810, P5, 6.96, 48"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:13:45.451982+00:00",
+        "raw": "39.64, 210, 405, P8, 2.59, 0"
+      }
+    }
+  ],
+  "skipped": [],
+  "finished_utc": "2026-12-19T20:13:45.644903+00:00",
+  "rows": 30000,
+  "raw_path": "results\\raw\\local\\run1_local.csv"
+}

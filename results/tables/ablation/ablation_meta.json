@@ -1,0 +1,77 @@
+{
+  "started_utc": "2026-12-19T19:57:15.261802+00:00",
+  "finished_utc": "2026-12-19T20:02:03.322635+00:00",
+  "smoke_test": false,
+  "sizes": {
+    "thread_counts": [
+      1,
+      2,
+      4,
+      8,
+      14
+    ],
+    "thread_repeats": 3,
+    "latency_sentences": 300,
+    "fidelity_sentences": 500,
+    "load_repeats": 5,
+    "rtd_threshold": 0.5,
+    "int8_variants": [
+      {
+        "name": "default",
+        "per_channel": false,
+        "reduce_range": false,
+        "exclude": null
+      },
+      {
+        "name": "reduce_range",
+        "per_channel": false,
+        "reduce_range": true,
+        "exclude": null
+      },
+      {
+        "name": "per_channel",
+        "per_channel": true,
+        "reduce_range": false,
+        "exclude": null
+      },
+      {
+        "name": "per_channel_reduce_range",
+        "per_channel": true,
+        "reduce_range": true,
+        "exclude": null
+      },
+      {
+        "name": "exclude_ffn_out",
+        "per_channel": false,
+        "reduce_range": false,
+        "exclude": "ffn_out"
+      },
+      {
+        "name": "per_channel_exclude_ffn_out",
+        "per_channel": true,
+        "reduce_range": false,
+        "exclude": "ffn_out"
+      }
+    ]
+  },
+  "env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "config_hashes": {
+    "benchmark_config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+    "phases_config_sha256": "f6fecdbf9da241b69b47de2cb79fd75a20d9aa5a4d4d48d31f35cdd696320fc6"
+  },
+  "default_variant_matches_main_int8": {
+    "ja": true,
+    "zh": true,
+    "ko": true
+  }
+}

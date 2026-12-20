@@ -1,0 +1,74 @@
+{
+  "started_utc": "2026-12-19T20:38:14.820781+00:00",
+  "run_id": 3,
+  "smoke_test": false,
+  "sizes": {
+    "escalation_levels": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "requests_per_level": 1000,
+    "concurrency_levels": [
+      1,
+      10,
+      25
+    ],
+    "natural_requests": 1000,
+    "length_trigger_percentile": 75.0,
+    "handler_mode": "async_blocking",
+    "pool_size": 2000,
+    "startup_timeout_s": 240.0,
+    "runs": 5,
+    "warmup_requests": 1
+  },
+  "env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "tier2_backend": "onnx_int8_cpu",
+  "server_info": {
+    "handler_mode": "async_blocking",
+    "tier2_backend": "onnx_int8_cpu",
+    "languages": [
+      "ja",
+      "zh",
+      "ko"
+    ],
+    "length_threshold": {
+      "ja": 11.0,
+      "zh": 21.0,
+      "ko": 13.0
+    },
+    "uvicorn": "0.54.0",
+    "python": "3.10.11",
+    "workers": 1,
+    "onnxruntime": "1.23.2",
+    "torch": "2.6.0+cu124"
+  },
+  "config_hashes": {
+    "benchmark_config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+    "phases_config_sha256": "f6fecdbf9da241b69b47de2cb79fd75a20d9aa5a4d4d48d31f35cdd696320fc6"
+  },
+  "reconciliation": {
+    "expected_requests": 48000,
+    "attempted": 48000,
+    "status_counts": {
+      "ok": 48000
+    },
+    "server_logged_total": 48006,
+    "server_logged_non_warmup": 48000,
+    "forced_cell_mismatches": [],
+    "violations": [],
+    "reconciled": true
+  }
+}

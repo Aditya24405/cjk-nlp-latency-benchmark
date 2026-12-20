@@ -14,3 +14,4 @@ data/raw/
 requirements-lock.txt
 !results/.gitkeep
 !results/figures/
+*.zip

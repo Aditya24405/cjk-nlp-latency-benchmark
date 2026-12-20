@@ -1,0 +1,555 @@
+{
+  "started_utc": "2026-12-19T19:57:01.462134+00:00",
+  "smoke_test": false,
+  "phases": [
+    "capture",
+    "ablation",
+    "local",
+    "http",
+    "hybrid"
+  ],
+  "runs": 5,
+  "languages": [
+    "ja",
+    "zh",
+    "ko"
+  ],
+  "git": {
+    "commit": "5274094fe4e6a85dcac5d339e6f772519cd8b607",
+    "branch": "rebuild-v2",
+    "dirty": false,
+    "dirty_files": []
+  },
+  "interpreter": {
+    "executable": "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+    "prefix": "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv",
+    "base_prefix": "C:\\Users\\LOQ\\AppData\\Local\\Programs\\Python\\Python310",
+    "in_venv": true,
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.48.3",
+      "tokenizers": "0.21.4",
+      "onnx": "1.23.2",
+      "onnxruntime": null,
+      "onnxruntime-gpu": "1.23.2",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "fastapi": "0.162.5",
+      "uvicorn": "0.54.0",
+      "httpx": "0.29.0",
+      "huggingface-hub": "0.36.2",
+      "fugashi": "1.5.2",
+      "unidic-lite": "1.0.8",
+      "ipadic": "1.0.0",
+      "jieba": "0.42.1",
+      "kiwipiepy": "0.25.1"
+    }
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "config_hashes": {
+    "benchmark_config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+    "phases_config_sha256": "f6fecdbf9da241b69b47de2cb79fd75a20d9aa5a4d4d48d31f35cdd696320fc6"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "steps": [
+    {
+      "name": "capture",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.utils.capture_env",
+        "--require-revisions"
+      ],
+      "returncode": 0,
+      "seconds": 5.755662700001267,
+      "idle_check": {
+        "cpu_percent": 2.0,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T19:57:04.534629+00:00",
+        "raw": "34.11, 210, 405, P8, 1.77, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T19:57:10.326865+00:00",
+        "raw": "34.43, 210, 405, P8, 1.78, 3"
+      },
+      "finished_utc": "2026-12-19T19:57:10.326865+00:00"
+    },
+    {
+      "name": "ablation",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.ablation_bench",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 290.38358679999874,
+      "idle_check": {
+        "cpu_percent": 1.3,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T19:57:13.387280+00:00",
+        "raw": "34.31, 210, 405, P8, 1.76, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:02:03.841169+00:00",
+        "raw": "39.27, 210, 405, P8, 2.17, 0"
+      },
+      "finished_utc": "2026-12-19T20:02:03.841169+00:00"
+    },
+    {
+      "name": "local_run0",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.local_bench",
+        "--run-id",
+        "0",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 147.9965631999985,
+      "idle_check": {
+        "cpu_percent": 1.1,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:02:06.881155+00:00",
+        "raw": "38.79, 210, 405, P8, 2.03, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:04:34.943669+00:00",
+        "raw": "40.11, 750, 6001, P4, 6.44, 0"
+      },
+      "finished_utc": "2026-12-19T20:04:34.943669+00:00"
+    },
+    {
+      "name": "http_run0",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.http_bench",
+        "--run-id",
+        "0",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 118.51761859999897,
+      "idle_check": {
+        "cpu_percent": 1.3,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:05:08.006019+00:00",
+        "raw": "36.66, 210, 405, P8, 1.72, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:07:06.582683+00:00",
+        "raw": "37.21, 210, 405, P8, 1.98, 8"
+      },
+      "finished_utc": "2026-12-19T20:07:06.582683+00:00"
+    },
+    {
+      "name": "hybrid_run0",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.hybrid_bench",
+        "--run-id",
+        "0",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 189.89523799999733,
+      "idle_check": {
+        "cpu_percent": 1.4,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:07:39.668852+00:00",
+        "raw": "34.74, 210, 405, P8, 2.05, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:10:49.616026+00:00",
+        "raw": "38.67, 210, 405, P8, 1.88, 0"
+      },
+      "finished_utc": "2026-12-19T20:10:49.616026+00:00"
+    },
+    {
+      "name": "local_run1",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.local_bench",
+        "--run-id",
+        "1",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 143.50316730000122,
+      "idle_check": {
+        "cpu_percent": 1.0,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:11:22.673788+00:00",
+        "raw": "35.09, 210, 405, P8, 2.06, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:13:46.236038+00:00",
+        "raw": "39.70, 210, 405, P8, 2.25, 0"
+      },
+      "finished_utc": "2026-12-19T20:13:46.236038+00:00"
+    },
+    {
+      "name": "http_run1",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.http_bench",
+        "--run-id",
+        "1",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 116.74965689999954,
+      "idle_check": {
+        "cpu_percent": 1.4,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:14:19.286031+00:00",
+        "raw": "36.72, 210, 405, P8, 2.01, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:16:16.088625+00:00",
+        "raw": "37.12, 210, 405, P8, 2.00, 4"
+      },
+      "finished_utc": "2026-12-19T20:16:16.088625+00:00"
+    },
+    {
+      "name": "hybrid_run1",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.hybrid_bench",
+        "--run-id",
+        "1",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 187.49639630000092,
+      "idle_check": {
+        "cpu_percent": 0.7,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:16:49.187340+00:00",
+        "raw": "34.39, 210, 405, P8, 2.02, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:19:56.729262+00:00",
+        "raw": "38.55, 210, 405, P8, 1.84, 7"
+      },
+      "finished_utc": "2026-12-19T20:19:56.729262+00:00"
+    },
+    {
+      "name": "local_run2",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.local_bench",
+        "--run-id",
+        "2",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 143.8954825999972,
+      "idle_check": {
+        "cpu_percent": 0.7,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:20:29.785365+00:00",
+        "raw": "35.00, 210, 405, P8, 2.03, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:22:53.725392+00:00",
+        "raw": "39.02, 360, 810, P5, 3.68, 0"
+      },
+      "finished_utc": "2026-12-19T20:22:53.725392+00:00"
+    },
+    {
+      "name": "http_run2",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.http_bench",
+        "--run-id",
+        "2",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 116.51561189999848,
+      "idle_check": {
+        "cpu_percent": 6.4,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:23:26.777712+00:00",
+        "raw": "36.41, 210, 405, P8, 1.70, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:25:23.347894+00:00",
+        "raw": "37.09, 210, 405, P8, 1.98, 3"
+      },
+      "finished_utc": "2026-12-19T20:25:23.347894+00:00"
+    },
+    {
+      "name": "hybrid_run2",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.hybrid_bench",
+        "--run-id",
+        "2",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 188.7569145999987,
+      "idle_check": {
+        "cpu_percent": 1.5,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:25:56.416436+00:00",
+        "raw": "34.34, 210, 405, P8, 2.03, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:29:05.217955+00:00",
+        "raw": "38.30, 210, 405, P8, 2.17, 4"
+      },
+      "finished_utc": "2026-12-19T20:29:05.217955+00:00"
+    },
+    {
+      "name": "local_run3",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.local_bench",
+        "--run-id",
+        "3",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 144.8991728000001,
+      "idle_check": {
+        "cpu_percent": 1.4,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:29:38.281475+00:00",
+        "raw": "34.91, 210, 405, P8, 2.03, 4"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:32:03.226905+00:00",
+        "raw": "39.85, 210, 405, P8, 2.26, 0"
+      },
+      "finished_utc": "2026-12-19T20:32:03.226905+00:00"
+    },
+    {
+      "name": "http_run3",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.http_bench",
+        "--run-id",
+        "3",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 117.65545510000084,
+      "idle_check": {
+        "cpu_percent": 1.0,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:32:36.304221+00:00",
+        "raw": "36.52, 210, 405, P8, 2.03, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:34:34.013137+00:00",
+        "raw": "38.18, 210, 405, P8, 1.88, 0"
+      },
+      "finished_utc": "2026-12-19T20:34:34.013137+00:00"
+    },
+    {
+      "name": "hybrid_run3",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.hybrid_bench",
+        "--run-id",
+        "3",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 188.00173440000071,
+      "idle_check": {
+        "cpu_percent": 1.1,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:35:07.090398+00:00",
+        "raw": "34.80, 210, 405, P8, 2.05, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:38:15.147504+00:00",
+        "raw": "38.67, 210, 405, P8, 1.99, 0"
+      },
+      "finished_utc": "2026-12-19T20:38:15.147504+00:00"
+    },
+    {
+      "name": "local_run4",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.local_bench",
+        "--run-id",
+        "4",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 141.1186189,
+      "idle_check": {
+        "cpu_percent": 0.9,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:38:48.208522+00:00",
+        "raw": "35.09, 210, 405, P8, 2.08, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:41:09.375682+00:00",
+        "raw": "39.62, 210, 405, P8, 2.17, 0"
+      },
+      "finished_utc": "2026-12-19T20:41:09.375682+00:00"
+    },
+    {
+      "name": "http_run4",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.http_bench",
+        "--run-id",
+        "4",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 115.09185470000011,
+      "idle_check": {
+        "cpu_percent": 0.8,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:41:42.425137+00:00",
+        "raw": "36.32, 210, 405, P8, 2.04, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:43:37.579798+00:00",
+        "raw": "36.49, 210, 405, P8, 1.99, 3"
+      },
+      "finished_utc": "2026-12-19T20:43:37.579798+00:00"
+    },
+    {
+      "name": "hybrid_run4",
+      "cmd": [
+        "D:\\Coding\\cjk-nlp-latency-benchmark\\.venv\\Scripts\\python.exe",
+        "-m",
+        "src.benchmarks.hybrid_bench",
+        "--run-id",
+        "4",
+        "--languages",
+        "ja",
+        "zh",
+        "ko"
+      ],
+      "returncode": 0,
+      "seconds": 186.58857669999998,
+      "idle_check": {
+        "cpu_percent": 1.3,
+        "limit": 20.0
+      },
+      "gpu_before": {
+        "t_utc": "2026-12-19T20:44:10.667584+00:00",
+        "raw": "34.74, 210, 405, P8, 2.06, 0"
+      },
+      "gpu_after": {
+        "t_utc": "2026-12-19T20:47:17.323884+00:00",
+        "raw": "38.53, 210, 405, P8, 1.88, 0"
+      },
+      "finished_utc": "2026-12-19T20:47:17.323884+00:00"
+    }
+  ],
+  "finished_utc": "2026-12-19T20:47:17.323884+00:00",
+  "failures": 0
+}

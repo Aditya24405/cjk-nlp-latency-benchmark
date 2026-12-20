@@ -1,0 +1,20 @@
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\LOQ\AppData\Local\Temp\jieba.cache
+Loading model cost 0.278 seconds.
+Prefix dict has been built successfully.
+run 4 ja tier1: n=2000 median total 0.010 ms
+run 4 ja onnx_fp32_cpu: n=2000 median total 2.398 ms
+run 4 ja onnx_int8_cpu: n=2000 median total 1.410 ms
+run 4 ja torch_cpu_fp32: n=2000 median total 10.508 ms
+run 4 ja torch_cuda_fp32: n=2000 median total 5.569 ms
+run 4 zh tier1: n=2000 median total 0.035 ms
+run 4 zh torch_cpu_fp32: n=2000 median total 10.820 ms
+run 4 zh onnx_fp32_cpu: n=2000 median total 2.666 ms
+run 4 zh onnx_int8_cpu: n=2000 median total 1.671 ms
+run 4 zh torch_cuda_fp32: n=2000 median total 6.049 ms
+run 4 ko onnx_int8_cpu: n=2000 median total 1.238 ms
+run 4 ko torch_cuda_fp32: n=2000 median total 5.674 ms
+run 4 ko tier1: n=2000 median total 0.107 ms
+run 4 ko torch_cpu_fp32: n=2000 median total 10.257 ms
+run 4 ko onnx_fp32_cpu: n=2000 median total 2.248 ms
+local benchmark written: results\raw\local\run4_local.csv (30000 rows)

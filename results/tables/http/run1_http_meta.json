@@ -1,0 +1,185 @@
+{
+  "started_utc": "2026-12-19T20:14:21.261405+00:00",
+  "run_id": 1,
+  "smoke_test": false,
+  "sizes": {
+    "levels": [
+      1,
+      5,
+      10,
+      25,
+      50
+    ],
+    "requests_per_user": 20,
+    "sequential_requests": 200,
+    "pool_size": 2000,
+    "startup_timeout_s": 240.0,
+    "runs": 5,
+    "warmup_requests": 1
+  },
+  "env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "tier2_backend": "onnx_int8_cpu",
+  "client": {
+    "httpx": "0.29.0",
+    "timeout_s": 30,
+    "max_connections": 200,
+    "client_on_same_machine": true
+  },
+  "config_hashes": {
+    "benchmark_config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+    "phases_config_sha256": "f6fecdbf9da241b69b47de2cb79fd75a20d9aa5a4d4d48d31f35cdd696320fc6"
+  },
+  "modes": {
+    "async_blocking": {
+      "endpoint_order": [
+        [
+          "tier1",
+          "zh"
+        ],
+        [
+          "tier2",
+          "ja"
+        ],
+        [
+          "tier2",
+          "zh"
+        ],
+        [
+          "tier1",
+          "ko"
+        ],
+        [
+          "tier1",
+          "ja"
+        ],
+        [
+          "tier2",
+          "ko"
+        ]
+      ],
+      "server_info": {
+        "handler_mode": "async_blocking",
+        "tier2_backend": "onnx_int8_cpu",
+        "languages": [
+          "ja",
+          "zh",
+          "ko"
+        ],
+        "length_threshold": {
+          "ja": 11.0,
+          "zh": 21.0,
+          "ko": 13.0
+        },
+        "uvicorn": "0.54.0",
+        "python": "3.10.11",
+        "workers": 1,
+        "onnxruntime": "1.23.2",
+        "torch": "2.6.0+cu124"
+      },
+      "reconciliation": {
+        "expected_concurrency_requests": 10920,
+        "expected_sequential_requests": 1200,
+        "attempted_concurrency": 10920,
+        "attempted_sequential": 1200,
+        "attempted_total": 12120,
+        "status_counts": {
+          "ok": 12120
+        },
+        "succeeded": 12120,
+        "failed_http": 0,
+        "timed_out": 0,
+        "exceptions": 0,
+        "duplicate_client_ids": 0,
+        "duplicate_server_ids": 0,
+        "server_logged_total": 12126,
+        "server_logged_non_warmup": 12120,
+        "client_ok_missing_on_server": 0,
+        "server_processed_not_ok_on_client": 0,
+        "server_unknown_ids": 0,
+        "violations": [],
+        "reconciled": true
+      }
+    },
+    "sync_threadpool": {
+      "endpoint_order": [
+        [
+          "tier1",
+          "ko"
+        ],
+        [
+          "tier2",
+          "zh"
+        ],
+        [
+          "tier1",
+          "zh"
+        ],
+        [
+          "tier2",
+          "ja"
+        ],
+        [
+          "tier2",
+          "ko"
+        ],
+        [
+          "tier1",
+          "ja"
+        ]
+      ],
+      "server_info": {
+        "handler_mode": "sync_threadpool",
+        "tier2_backend": "onnx_int8_cpu",
+        "languages": [
+          "ja",
+          "zh",
+          "ko"
+        ],
+        "length_threshold": {
+          "ja": 11.0,
+          "zh": 21.0,
+          "ko": 13.0
+        },
+        "uvicorn": "0.54.0",
+        "python": "3.10.11",
+        "workers": 1,
+        "onnxruntime": "1.23.2",
+        "torch": "2.6.0+cu124"
+      },
+      "reconciliation": {
+        "expected_concurrency_requests": 10920,
+        "expected_sequential_requests": 1200,
+        "attempted_concurrency": 10920,
+        "attempted_sequential": 1200,
+        "attempted_total": 12120,
+        "status_counts": {
+          "ok": 12120
+        },
+        "succeeded": 12120,
+        "failed_http": 0,
+        "timed_out": 0,
+        "exceptions": 0,
+        "duplicate_client_ids": 0,
+        "duplicate_server_ids": 0,
+        "server_logged_total": 12126,
+        "server_logged_non_warmup": 12120,
+        "client_ok_missing_on_server": 0,
+        "server_processed_not_ok_on_client": 0,
+        "server_unknown_ids": 0,
+        "violations": [],
+        "reconciled": true
+      }
+    }
+  },
+  "finished_utc": "2026-12-19T20:16:15.787995+00:00"
+}
