@@ -56,6 +56,9 @@ def squash(text: str) -> str:
     return "".join(text.split())
 
 
+TERMINAL_MARK = {"ja": "。", "zh": "。", "ko": "."}
+
+
 def diagnose_language(lang: str, cfg: dict[str, Any], smoke: bool, fidelity_dir: Path, threshold: float, rng: np.random.Generator) -> tuple[dict[str, Any], pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     meta = cfg["languages"][lang]
     fp32_path, _ = onnx_paths(lang, cfg, smoke)
@@ -121,6 +124,17 @@ def diagnose_language(lang: str, cfg: dict[str, Any], smoke: bool, fidelity_dir:
         }
         for thr in THRESHOLDS:
             row[f"flag_at_{thr}"] = bool((prob > thr).any())
+        if text.strip()[-1:] not in TERMINALS:
+            feed_cf = encode(tokenizer, text.rstrip() + TERMINAL_MARK[lang], cfg["max_length"])
+            _, logits_cf = session.run(OUTPUT_NAMES, feed_cf)
+            prob_cf = sigmoid(logits_cf[0][1:-1])
+            row["cf_appended_max_prob"] = float(prob_cf.max())
+            row["cf_appended_flagged"] = bool((prob_cf > threshold).any())
+            row["cf_original_last_token_prob_after"] = float(prob_cf[-2]) if prob_cf.size > 1 else float("nan")
+        else:
+            row["cf_appended_max_prob"] = float("nan")
+            row["cf_appended_flagged"] = float("nan")
+            row["cf_original_last_token_prob_after"] = float("nan")
         row.update(class_fractions(text))
         sentence_rows.append(row)
         for pos, (tok, p) in enumerate(zip(tokens, prob)):
@@ -202,6 +216,18 @@ def diagnose_language(lang: str, cfg: dict[str, Any], smoke: bool, fidelity_dir:
     summary["n_no_terminal_punct"] = int((~ends).sum())
     summary["last_token_flag_rate_no_terminal_punct"] = float(sentences.loc[~ends, "last_token_flagged"].mean()) if (~ends).any() else float("nan")
     summary["last_token_flag_rate_ends_terminal_punct"] = float(sentences.loc[ends, "last_token_flagged"].mean()) if ends.any() else float("nan")
+    cf = sentences.loc[~ends]
+    if len(cf):
+        cf_flag = cf["cf_appended_flagged"].astype(bool)
+        summary["counterfactual_n"] = int(len(cf))
+        summary["counterfactual_flag_rate_before"] = float(cf["flagged"].mean())
+        summary["counterfactual_flag_rate_after_append"] = float(cf_flag.mean())
+        summary["counterfactual_cleared_share"] = float((cf["flagged"] & ~cf_flag).sum() / max(int(cf["flagged"].sum()), 1))
+        summary["counterfactual_newly_flagged_share"] = float((~cf["flagged"] & cf_flag).sum() / max(int((~cf["flagged"]).sum()), 1))
+        both = cf[["max_prob", "cf_appended_max_prob"]].dropna()
+        summary["counterfactual_maxprob_median_before"] = float(both["max_prob"].median())
+        summary["counterfactual_maxprob_median_after"] = float(both["cf_appended_max_prob"].median())
+        summary["counterfactual_wilcoxon_p"] = float(stats.wilcoxon(both["max_prob"], both["cf_appended_max_prob"]).pvalue) if (both["max_prob"] != both["cf_appended_max_prob"]).any() else float("nan")
     flagged_set = sentences["flagged"]
     summary["flagged_share_without_terminal_punct"] = float((~ends[flagged_set]).mean()) if flagged_set.any() else float("nan")
     if ends.nunique() > 1:
