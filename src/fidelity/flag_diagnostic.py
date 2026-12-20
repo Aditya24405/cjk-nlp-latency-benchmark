@@ -14,6 +14,7 @@ from src.utils.common import ensure_dir, load_corpus, load_json, save_json, set_
 LENGTH_EDGES = [0, 8, 12, 16, 24, 10**6]
 CLASS_NAMES = ["han", "hiragana", "katakana", "hangul", "latin", "digit", "other"]
 THRESHOLDS = [0.5, 0.7, 0.9]
+TERMINALS = set("。.!?！？．…」』）)”\"'")
 
 
 def sigmoid(x: np.ndarray) -> np.ndarray:
@@ -113,6 +114,10 @@ def diagnose_language(lang: str, cfg: dict[str, Any], smoke: bool, fidelity_dir:
             "argmax_is_unk": bool(tokens[int(prob.argmax())] == tokenizer.unk_token),
             "argmax_is_punct": bool(is_punct_token(tokens[int(prob.argmax())])),
             "argmax_is_continuation": bool(tokens[int(prob.argmax())].startswith("##")),
+            "ends_terminal_punct": bool(text.strip()[-1:] in TERMINALS),
+            "last_token": tokens[-1],
+            "last_token_prob": float(prob[-1]),
+            "last_token_flagged": bool(prob[-1] > threshold),
         }
         for thr in THRESHOLDS:
             row[f"flag_at_{thr}"] = bool((prob > thr).any())
@@ -189,6 +194,22 @@ def diagnose_language(lang: str, cfg: dict[str, Any], smoke: bool, fidelity_dir:
         "spearman_maxprob_vs_unk_fraction": float(stats.spearmanr(sentences["max_prob"], sentences["unk_fraction"])[0]) if sentences["unk_fraction"].nunique() > 1 else float("nan"),
         "flag_rate_by_length": {str(k): {"n": int(v["size"]), "flag_rate": float(v["mean"])} for k, v in by_len.iterrows()},
     }
+    ends = sentences["ends_terminal_punct"]
+    summary["share_ends_terminal_punct"] = float(ends.mean())
+    summary["flag_rate_ends_terminal_punct"] = float(sentences.loc[ends, "flagged"].mean()) if ends.any() else float("nan")
+    summary["flag_rate_no_terminal_punct"] = float(sentences.loc[~ends, "flagged"].mean()) if (~ends).any() else float("nan")
+    summary["n_ends_terminal_punct"] = int(ends.sum())
+    summary["n_no_terminal_punct"] = int((~ends).sum())
+    summary["last_token_flag_rate_no_terminal_punct"] = float(sentences.loc[~ends, "last_token_flagged"].mean()) if (~ends).any() else float("nan")
+    summary["last_token_flag_rate_ends_terminal_punct"] = float(sentences.loc[ends, "last_token_flagged"].mean()) if ends.any() else float("nan")
+    flagged_set = sentences["flagged"]
+    summary["flagged_share_without_terminal_punct"] = float((~ends[flagged_set]).mean()) if flagged_set.any() else float("nan")
+    if ends.nunique() > 1:
+        a = sentences.loc[ends, "flagged"].astype(int)
+        b = sentences.loc[~ends, "flagged"].astype(int)
+        table = [[int(a.sum()), int(len(a) - a.sum())], [int(b.sum()), int(len(b) - b.sum())]]
+        summary["fisher_p_terminal_punct"] = float(stats.fisher_exact(table)[1])
+        summary["flag_rate_diff_no_minus_ends"] = float(b.mean() - a.mean())
     for thr in THRESHOLDS:
         summary[f"flag_rate_at_{thr}"] = float(sentences[f"flag_at_{thr}"].mean())
     for name in CLASS_NAMES:
