@@ -13,3 +13,4 @@ data/raw/
 *.onnx
 requirements-lock.txt
 !results/.gitkeep
+!results/figures/

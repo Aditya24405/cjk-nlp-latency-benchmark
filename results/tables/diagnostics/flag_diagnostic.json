@@ -1,0 +1,198 @@
+{
+  "generated_at_utc": "2026-12-20T09:32:34.135248+00:00",
+  "smoke_test": false,
+  "threshold": 0.5,
+  "model": "ONNX FP32",
+  "source_sentences": "results\\tables\\fidelity\\per_sentence_fidelity.parquet",
+  "per_language": [
+    {
+      "language": "ja",
+      "n_sentences": 1000,
+      "threshold": 0.5,
+      "tokenizer_class": "BertJapaneseTokenizer",
+      "vocab_size": 32768,
+      "n_chars_mean": 15.279,
+      "n_tokens_mean": 10.173,
+      "n_tokens_median": 9.0,
+      "chars_per_token_mean": 1.5434392534392982,
+      "unk_token_rate": 0.0015727907205347487,
+      "sentences_with_unk_share": 0.015,
+      "continuation_token_share": 0.11698838018685812,
+      "roundtrip_lossless_share": 0.921,
+      "flag_rate": 0.461,
+      "flag_rate_given_unk": 0.5333333333333333,
+      "flag_rate_given_no_unk": 0.45989847715736043,
+      "max_prob_median": 0.2803024649620056,
+      "max_prob_p25": 0.018771550618112087,
+      "max_prob_p75": 0.9999871551990509,
+      "token_prob_mean": 0.06646249817409475,
+      "token_flag_rate": 0.05838985549985255,
+      "flagged_sentences_argmax_unk_share": 0.0,
+      "flagged_sentences_argmax_punct_share": 0.11713665943600868,
+      "flagged_sentences_argmax_last_share": 0.9219088937093276,
+      "flagged_sentences_argmax_first_share": 0.008676789587852495,
+      "flagged_sentences_argmax_continuation_share": 0.11496746203904555,
+      "spearman_flag_vs_tokens": -0.344515177647288,
+      "spearman_maxprob_vs_tokens": -0.2364199076908525,
+      "spearman_maxprob_vs_unk_fraction": -0.009708145794855726,
+      "flag_rate_by_length": {
+        "[0, 8)": {
+          "n": 321,
+          "flag_rate": 0.7102803738317757
+        },
+        "[8, 12)": {
+          "n": 402,
+          "flag_rate": 0.3383084577114428
+        },
+        "[12, 16)": {
+          "n": 162,
+          "flag_rate": 0.3950617283950617
+        },
+        "[16, 24)": {
+          "n": 77,
+          "flag_rate": 0.2857142857142857
+        },
+        "[24, 1000000)": {
+          "n": 38,
+          "flag_rate": 0.2894736842105263
+        }
+      },
+      "flag_rate_at_0.5": 0.461,
+      "flag_rate_at_0.7": 0.449,
+      "flag_rate_at_0.9": 0.432,
+      "mean_frac_han": 0.33836920761987044,
+      "mean_frac_hiragana": 0.4616109487178161,
+      "mean_frac_katakana": 0.12783401700510727,
+      "mean_frac_hangul": 0.0,
+      "mean_frac_latin": 0.004758869311043224,
+      "mean_frac_digit": 0.006611106735450276,
+      "mean_frac_other": 0.06081585061071274
+    },
+    {
+      "language": "zh",
+      "n_sentences": 1000,
+      "threshold": 0.5,
+      "tokenizer_class": "ElectraTokenizerFast",
+      "vocab_size": 21128,
+      "n_chars_mean": 24.914,
+      "n_tokens_mean": 23.67,
+      "n_tokens_median": 15.0,
+      "chars_per_token_mean": 1.063864749178612,
+      "unk_token_rate": 0.0039290240811153355,
+      "sentences_with_unk_share": 0.046,
+      "continuation_token_share": 0.00540681429588752,
+      "roundtrip_lossless_share": 0.899,
+      "flag_rate": 0.248,
+      "flag_rate_given_unk": 0.3695652173913043,
+      "flag_rate_given_no_unk": 0.24213836477987422,
+      "max_prob_median": 0.290777325630188,
+      "max_prob_p25": 0.15336726605892181,
+      "max_prob_p75": 0.4956378638744354,
+      "token_prob_mean": 0.04572262588789551,
+      "token_flag_rate": 0.012843261512463034,
+      "flagged_sentences_argmax_unk_share": 0.012096774193548387,
+      "flagged_sentences_argmax_punct_share": 0.0846774193548387,
+      "flagged_sentences_argmax_last_share": 0.06854838709677419,
+      "flagged_sentences_argmax_first_share": 0.08064516129032258,
+      "flagged_sentences_argmax_continuation_share": 0.004032258064516129,
+      "spearman_flag_vs_tokens": 0.3361950898253178,
+      "spearman_maxprob_vs_tokens": 0.43943828884409036,
+      "spearman_maxprob_vs_unk_fraction": 0.10524702722716515,
+      "flag_rate_by_length": {
+        "[0, 8)": {
+          "n": 212,
+          "flag_rate": 0.1179245283018868
+        },
+        "[8, 12)": {
+          "n": 184,
+          "flag_rate": 0.11956521739130435
+        },
+        "[12, 16)": {
+          "n": 108,
+          "flag_rate": 0.16666666666666666
+        },
+        "[16, 24)": {
+          "n": 126,
+          "flag_rate": 0.18253968253968253
+        },
+        "[24, 1000000)": {
+          "n": 370,
+          "flag_rate": 0.43243243243243246
+        }
+      },
+      "flag_rate_at_0.5": 0.248,
+      "flag_rate_at_0.7": 0.117,
+      "flag_rate_at_0.9": 0.032,
+      "mean_frac_han": 0.8608301202158651,
+      "mean_frac_hiragana": 0.00025,
+      "mean_frac_katakana": 0.00031025641025641024,
+      "mean_frac_hangul": 0.0,
+      "mean_frac_latin": 0.017230547632526468,
+      "mean_frac_digit": 0.028275434330250645,
+      "mean_frac_other": 0.09310364141110133
+    },
+    {
+      "language": "ko",
+      "n_sentences": 1000,
+      "threshold": 0.5,
+      "tokenizer_class": "ElectraTokenizerFast",
+      "vocab_size": 35000,
+      "n_chars_mean": 17.822,
+      "n_tokens_mean": 10.06,
+      "n_tokens_median": 8.0,
+      "chars_per_token_mean": 1.7624856079839821,
+      "unk_token_rate": 0.0004970178926441351,
+      "sentences_with_unk_share": 0.005,
+      "continuation_token_share": 0.4112984495075843,
+      "roundtrip_lossless_share": 0.995,
+      "flag_rate": 0.023,
+      "flag_rate_given_unk": 0.0,
+      "flag_rate_given_no_unk": 0.023115577889447236,
+      "max_prob_median": 0.1592518761754036,
+      "max_prob_p25": 0.11334129981696606,
+      "max_prob_p75": 0.23480487242341042,
+      "token_prob_mean": 0.063987588196607,
+      "token_flag_rate": 0.0022862823061630217,
+      "flagged_sentences_argmax_unk_share": 0.0,
+      "flagged_sentences_argmax_punct_share": 0.08695652173913043,
+      "flagged_sentences_argmax_last_share": 0.08695652173913043,
+      "flagged_sentences_argmax_first_share": 0.043478260869565216,
+      "flagged_sentences_argmax_continuation_share": 0.2608695652173913,
+      "spearman_flag_vs_tokens": 0.10982266455861425,
+      "spearman_maxprob_vs_tokens": 0.3117589526179697,
+      "spearman_maxprob_vs_unk_fraction": 0.009234543417066858,
+      "flag_rate_by_length": {
+        "[0, 8)": {
+          "n": 449,
+          "flag_rate": 0.008908685968819599
+        },
+        "[8, 12)": {
+          "n": 264,
+          "flag_rate": 0.026515151515151516
+        },
+        "[12, 16)": {
+          "n": 144,
+          "flag_rate": 0.020833333333333332
+        },
+        "[16, 24)": {
+          "n": 78,
+          "flag_rate": 0.0641025641025641
+        },
+        "[24, 1000000)": {
+          "n": 65,
+          "flag_rate": 0.06153846153846154
+        }
+      },
+      "flag_rate_at_0.5": 0.023,
+      "flag_rate_at_0.7": 0.003,
+      "flag_rate_at_0.9": 0.0,
+      "mean_frac_han": 0.00016666666666666666,
+      "mean_frac_hiragana": 0.0,
+      "mean_frac_katakana": 0.0,
+      "mean_frac_hangul": 0.894022060684535,
+      "mean_frac_latin": 0.015168880118482598,
+      "mean_frac_digit": 0.003554787713751246,
+      "mean_frac_other": 0.08708760481656447
+    }
+  ]
+}

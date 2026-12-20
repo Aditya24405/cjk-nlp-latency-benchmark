@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-12-20T09:32:49.246491+00:00",
+  "dpi": 300,
+  "files": [
+    "results\\figures\\fig1_local_latency.png",
+    "results\\figures\\fig1_local_latency.pdf",
+    "results\\figures\\fig2_stage_breakdown.png",
+    "results\\figures\\fig2_stage_breakdown.pdf",
+    "results\\figures\\fig3_http_concurrency.png",
+    "results\\figures\\fig3_http_concurrency.pdf",
+    "results\\figures\\fig4_hybrid.png",
+    "results\\figures\\fig4_hybrid.pdf",
+    "results\\figures\\fig5_fidelity.png",
+    "results\\figures\\fig5_fidelity.pdf",
+    "results\\figures\\fig6_thread_scaling.png",
+    "results\\figures\\fig6_thread_scaling.pdf",
+    "results\\figures\\figS1_handler_modes.png",
+    "results\\figures\\figS1_handler_modes.pdf",
+    "results\\figures\\figS2_latency_ecdf.png",
+    "results\\figures\\figS2_latency_ecdf.pdf",
+    "results\\figures\\figS3_flag_diagnostic.png",
+    "results\\figures\\figS3_flag_diagnostic.pdf"
+  ]
+}
