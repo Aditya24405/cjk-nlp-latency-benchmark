@@ -224,6 +224,14 @@ def diagnose_language(lang: str, cfg: dict[str, Any], smoke: bool, fidelity_dir:
         summary["counterfactual_flag_rate_after_append"] = float(cf_flag.mean())
         summary["counterfactual_cleared_share"] = float((cf["flagged"] & ~cf_flag).sum() / max(int(cf["flagged"].sum()), 1))
         summary["counterfactual_newly_flagged_share"] = float((~cf["flagged"] & cf_flag).sum() / max(int((~cf["flagged"]).sum()), 1))
+        before = cf["flagged"].astype(bool)
+        n_cleared = int((before & ~cf_flag).sum())
+        n_new = int((~before & cf_flag).sum())
+        summary["counterfactual_flagged_to_cleared"] = n_cleared
+        summary["counterfactual_flagged_to_flagged"] = int((before & cf_flag).sum())
+        summary["counterfactual_unflagged_to_flagged"] = n_new
+        summary["counterfactual_unflagged_to_unflagged"] = int((~before & ~cf_flag).sum())
+        summary["counterfactual_mcnemar_exact_p"] = float(stats.binomtest(n_cleared, n_cleared + n_new, 0.5).pvalue) if n_cleared + n_new > 0 else float("nan")
         both = cf[["max_prob", "cf_appended_max_prob"]].dropna()
         summary["counterfactual_maxprob_median_before"] = float(both["max_prob"].median())
         summary["counterfactual_maxprob_median_after"] = float(both["cf_appended_max_prob"].median())

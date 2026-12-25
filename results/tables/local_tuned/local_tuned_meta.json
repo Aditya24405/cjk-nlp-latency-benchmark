@@ -1,0 +1,62 @@
+{
+  "started_utc": "2026-12-21T10:03:57.543772+00:00",
+  "smoke_test": false,
+  "env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "torch": {
+    "intra_threads": 14,
+    "inter_threads": 1,
+    "inter_error": null,
+    "tf32_matmul": false,
+    "tf32_cudnn": true,
+    "cudnn_benchmark": false,
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "grid": [
+    1,
+    2,
+    4,
+    8,
+    14
+  ],
+  "tune_sentences": 300,
+  "tune_repeats": 3,
+  "fixed_threads": 14,
+  "runs": 5,
+  "selection_rule": "minimum median total latency over the tuning sentences; ties resolved to fewer threads",
+  "tuning_and_evaluation_sentences_disjoint": true,
+  "evaluation_sentences": {
+    "ja": 1700,
+    "zh": 1700,
+    "ko": 1700
+  },
+  "chosen_threads": {
+    "ja": {
+      "onnx_int8_cpu": 4,
+      "onnx_fp32_cpu": 8,
+      "torch_cuda_fp32": 14
+    },
+    "zh": {
+      "onnx_int8_cpu": 8,
+      "onnx_fp32_cpu": 8,
+      "torch_cuda_fp32": 8
+    },
+    "ko": {
+      "onnx_int8_cpu": 1,
+      "onnx_fp32_cpu": 8,
+      "torch_cuda_fp32": 8
+    }
+  },
+  "finished_utc": "2026-12-21T10:16:34.918953+00:00",
+  "rows": 153000
+}

@@ -15,3 +15,9 @@ requirements-lock.txt
 !results/.gitkeep
 !results/figures/
 *.zip
+
+*.docx
+*.zip
+results/tables/diagnostics/flag_diagnostic_samples.csv
+data/processed/zh_25666.csv
+data/processed/ko_25666.csv

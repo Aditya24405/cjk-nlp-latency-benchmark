@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "CJK NLP Latency Benchmark"
+type: software
+authors:
+  - family-names: Vashistha
+    given-names: Aditya
+    affiliation: "Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India"
+  - family-names: Khan
+    given-names: Faizan Ahmed
+    affiliation: "Department of Computer Science and Engineering (Data Science), IES IPS Academy, Indore, India"
+repository-code: "https://github.com/Aditya24405/cjk-nlp-latency-benchmark"
+license: MIT
+abstract: "Benchmark code, configuration and result tables for batch-one CPU inference and HTTP serving of quantized Japanese, Chinese and Korean ELECTRA encoders, with GPU baselines and a per-language fidelity audit."
+keywords:
+  - quantization
+  - ONNX Runtime
+  - ELECTRA
+  - latency benchmark
+  - Japanese
+  - Chinese
+  - Korean

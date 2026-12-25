@@ -1,0 +1,12 @@
+{
+  "cuda_blocks":30.0,
+  "slow_blocks":6.0,
+  "slow_block_median_ms_min":10.30915,
+  "slow_block_median_ms_max":10.6142,
+  "normal_block_median_ms_min":5.26465,
+  "normal_block_median_ms_max":5.89065,
+  "slow_fwd_median_ms_min":9.8157,
+  "slow_fwd_median_ms_max":10.1965,
+  "normal_fwd_median_ms_min":4.92035,
+  "normal_fwd_median_ms_max":5.53955
+}

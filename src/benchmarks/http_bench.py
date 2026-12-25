@@ -41,7 +41,7 @@ def free_port() -> int:
         return int(s.getsockname()[1])
 
 
-def start_server(cfg: dict[str, Any], smoke: bool, mode: str, tier2_backend: str, port: int, log_path: Path, config_path: str):
+def start_server(cfg: dict[str, Any], smoke: bool, mode: str, tier2_backend: str, port: int, log_path: Path, config_path: str, extra_args: list[str] | None = None):
     cmd = [
         sys.executable,
         "-m",
@@ -57,6 +57,8 @@ def start_server(cfg: dict[str, Any], smoke: bool, mode: str, tier2_backend: str
     ]
     if smoke:
         cmd.append("--smoke-test")
+    if extra_args:
+        cmd.extend(extra_args)
     handle = open(log_path, "w", encoding="utf-8")
     proc = subprocess.Popen(cmd, env=rt.child_env(cfg), stdout=handle, stderr=subprocess.STDOUT)
     proc._log_handle = handle

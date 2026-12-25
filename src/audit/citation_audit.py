@@ -91,13 +91,13 @@ def crossref_lookup(title: str, year: int | None, contact: str) -> dict:
         data = json.loads(response.read().decode("utf-8"))
     items = data.get("message", {}).get("items", [])
     if not items:
-        return {"status": "no_match"}
+        return {"crossref_status": "no_match"}
     item = items[0]
     found_title = (item.get("title") or [""])[0]
     ratio = SequenceMatcher(None, title.lower(), found_title.lower()).ratio()
     issued = item.get("issued", {}).get("date-parts", [[None]])[0][0]
     return {
-        "status": "match" if ratio >= 0.9 else "weak_match",
+        "crossref_status": "match" if ratio >= 0.9 else "weak_match",
         "title_similarity": round(ratio, 3),
         "found_title": found_title,
         "found_year": issued,
@@ -190,7 +190,7 @@ def main() -> None:
                 row["crossref_status"] = "no_quoted_title_manual_check"
             else:
                 try:
-                    row.update({"crossref_status": "", **crossref_lookup(title, year, args.contact)})
+                    row.update(crossref_lookup(title, year, args.contact))
                 except Exception as exc:
                     row["crossref_status"] = f"error: {type(exc).__name__}"
                 time.sleep(0.4)

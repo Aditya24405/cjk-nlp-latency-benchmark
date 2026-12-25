@@ -22,12 +22,13 @@ class Req(BaseModel):
 
 
 class Service:
-    def __init__(self, cfg: dict[str, Any], smoke: bool, tier2_backend: str, handler_mode: str, languages: list[str]) -> None:
+    def __init__(self, cfg: dict[str, Any], smoke: bool, tier2_backend: str, handler_mode: str, languages: list[str], calibration_slice: tuple[int, int] | None = None) -> None:
         self.cfg = cfg
         self.smoke = smoke
         self.tier2_backend = tier2_backend
         self.handler_mode = handler_mode
         self.languages = languages
+        self.calibration_slice = calibration_slice
         self.tokenizers: dict[str, Any] = {}
         self.tier1: dict[str, Any] = {}
         self.tier2: dict[str, Any] = {}
@@ -40,7 +41,8 @@ class Service:
             self.tier1[lang] = rt.Tier1Runner(cfg["languages"][lang]["tier1"])
             self.tier2[lang] = rt.build_tier2(tier2_backend, lang, cfg, smoke, self.tokenizers[lang])
             sample = rt.load_sample(lang, cfg, smoke, sizes["pool_size"])
-            counts = [self.tier1[lang].run(t)["n_tier1_tokens"] for t in sample["text"]]
+            calibration_texts = sample["text"] if calibration_slice is None else sample["text"].iloc[calibration_slice[0]:calibration_slice[1]]
+            counts = [self.tier1[lang].run(t)["n_tier1_tokens"] for t in calibration_texts]
             self.length_threshold[lang] = float(np.percentile(counts, percentile))
             for text in sample["text"].iloc[:5]:
                 self.tier2[lang].run(text)
@@ -110,6 +112,7 @@ class Service:
             "handler_mode": self.handler_mode,
             "tier2_backend": self.tier2_backend,
             "languages": self.languages,
+            "calibration_slice": list(self.calibration_slice) if self.calibration_slice else None,
             "length_threshold": self.length_threshold,
             "uvicorn": uvicorn.__version__,
             "python": platform.python_version(),
@@ -181,6 +184,7 @@ def main() -> None:
     parser.add_argument("--handler-mode", default="async_blocking", choices=["async_blocking", "sync_threadpool"])
     parser.add_argument("--tier2-backend", default=None)
     parser.add_argument("--languages", nargs="+", default=["ja", "zh", "ko"])
+    parser.add_argument("--calibration-slice", default=None)
     parser.add_argument("--smoke-test", action="store_true")
     args = parser.parse_args()
 
@@ -193,7 +197,11 @@ def main() -> None:
     if backend not in rt.TIER2_BACKENDS:
         print(f"FAIL: unknown tier-2 backend {backend}")
         sys.exit(1)
-    service = Service(cfg, args.smoke_test, backend, args.handler_mode, args.languages)
+    calibration = None
+    if args.calibration_slice:
+        lo, hi = args.calibration_slice.split(":")
+        calibration = (int(lo), int(hi))
+    service = Service(cfg, args.smoke_test, backend, args.handler_mode, args.languages, calibration)
     app = create_app(service)
     uvicorn.run(app, host=cfg["serving"]["host"], port=args.port, workers=1, log_level="warning", access_log=False)
 

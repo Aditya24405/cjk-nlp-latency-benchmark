@@ -1,0 +1,70 @@
+{
+  "started_utc": "2026-12-25T10:19:09.866110+00:00",
+  "run_id": 3,
+  "smoke_test": false,
+  "n_evaluation_per_language": 1000,
+  "n_calibration_per_language": {
+    "ja": 1000,
+    "zh": 1000,
+    "ko": 1000
+  },
+  "calibration_slice": "1000:2000",
+  "request_order": "per-run, per-language seeded permutation of the evaluation sentences",
+  "env": {
+    "OMP_NUM_THREADS": "14",
+    "MKL_NUM_THREADS": "14",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "42"
+  },
+  "power": {
+    "plugged": true,
+    "scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "problems": []
+  },
+  "tier2_backend": "onnx_int8_cpu",
+  "server_info": {
+    "handler_mode": "async_blocking",
+    "tier2_backend": "onnx_int8_cpu",
+    "languages": [
+      "ja",
+      "zh",
+      "ko"
+    ],
+    "calibration_slice": [
+      1000,
+      2000
+    ],
+    "length_threshold": {
+      "ja": 11.0,
+      "zh": 21.0,
+      "ko": 13.0
+    },
+    "uvicorn": "0.54.0",
+    "python": "3.10.11",
+    "workers": 1,
+    "onnxruntime": "1.23.2",
+    "torch": "2.6.0+cu124"
+  },
+  "walls": [
+    {
+      "language": "ja",
+      "cell": "natural",
+      "wall_s": 3.266786599997431
+    },
+    {
+      "language": "ko",
+      "cell": "natural",
+      "wall_s": 4.145436899998458
+    },
+    {
+      "language": "zh",
+      "cell": "natural",
+      "wall_s": 4.342500599999767
+    }
+  ],
+  "config_hashes": {
+    "benchmark_config_sha256": "b884c7c2fd8a81141a864c5d0ffb4f8c0f6bb11082e60f9736f2fab12176bd31",
+    "phases_config_sha256": "f6fecdbf9da241b69b47de2cb79fd75a20d9aa5a4d4d48d31f35cdd696320fc6"
+  },
+  "violations": []
+}

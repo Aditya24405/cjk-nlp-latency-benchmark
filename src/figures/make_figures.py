@@ -50,8 +50,8 @@ def sentence_medians(local: pd.DataFrame) -> pd.DataFrame:
 def figure_latency(local: pd.DataFrame, stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     med = sentence_medians(local)
     paired = pd.read_csv(stats_dir / "local_paired_comparisons.csv")
-    src.add("fig1_local_latency", "raw/local/run*_local.csv")
-    src.add("fig1_local_latency", "tables/stats/local_paired_comparisons.csv")
+    src.add("fig2_local_latency", "raw/local/run*_local.csv")
+    src.add("fig2_local_latency", "tables/stats/local_paired_comparisons.csv")
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.9), gridspec_kw={"width_ratios": [1.35, 1]})
     ax = axes[0]
     width = 0.15
@@ -100,12 +100,12 @@ def figure_latency(local: pd.DataFrame, stats_dir: Path, out_dir: Path, src: Sou
     ax.grid(axis="x", visible=False)
     panel_label(ax, "(b)")
     fig.tight_layout(w_pad=1.6)
-    return save_figure(fig, out_dir, "fig1_local_latency")
+    return save_figure(fig, out_dir, "fig2_local_latency")
 
 
 def figure_stages(local: pd.DataFrame, stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
-    src.add("fig2_stage_breakdown", "raw/local/run*_local.csv")
-    src.add("fig2_stage_breakdown", "tables/stats/local_timing_boundary_sensitivity.csv")
+    src.add("fig3_stage_breakdown", "raw/local/run*_local.csv")
+    src.add("fig3_stage_breakdown", "tables/stats/local_timing_boundary_sensitivity.csv")
     sens = pd.read_csv(stats_dir / "local_timing_boundary_sensitivity.csv")
     fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.9), gridspec_kw={"width_ratios": [1.5, 1]})
     ax = axes[0]
@@ -164,12 +164,12 @@ def figure_stages(local: pd.DataFrame, stats_dir: Path, out_dir: Path, src: Sour
     ax.grid(axis="x", visible=False)
     panel_label(ax, "(b)")
     fig.tight_layout(w_pad=1.6)
-    return save_figure(fig, out_dir, "fig2_stage_breakdown")
+    return save_figure(fig, out_dir, "fig3_stage_breakdown")
 
 
 def figure_http(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     conc = pd.read_csv(stats_dir / "http_concurrency.csv")
-    src.add("fig3_http_concurrency", "tables/stats/http_concurrency.csv")
+    src.add("fig5_http_concurrency", "tables/stats/http_concurrency.csv")
     fig, axes = plt.subplots(1, 3, figsize=(DOUBLE, 2.7))
     styles = {"tier1": "-", "tier2": "--"}
     markers = {"tier1": "o", "tier2": "s"}
@@ -200,36 +200,40 @@ def figure_http(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.12))
     fig.tight_layout(w_pad=1.2)
-    return save_figure(fig, out_dir, "fig3_http_concurrency")
+    return save_figure(fig, out_dir, "fig5_http_concurrency")
 
 
 def figure_handlers(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     conc = pd.read_csv(stats_dir / "http_concurrency.csv")
     src.add("figS1_handler_modes", "tables/stats/http_concurrency.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.6))
-    for k, (col, ylabel) in enumerate([("throughput_rps", "Throughput (requests/s)"), ("latency_p95_ms", "p95 latency (ms)")]):
-        ax = axes[k]
-        for tier, ls in (("tier1", "-"), ("tier2", "--")):
-            for mode, alpha, marker in (("async_blocking", 1.0, "o"), ("sync_threadpool", 0.55, "^")):
-                sub = conc[(conc["handler_mode"] == mode) & (conc["tier"] == tier)].groupby("level", as_index=False)[col].median()
-                ax.plot(sub["level"], sub[col], ls, marker=marker, color="#0072B2" if tier == "tier1" else "#D55E00", alpha=alpha, label=f"{'Tier-1' if tier == 'tier1' else 'Tier-2 INT8'}, {'async def' if mode == 'async_blocking' else 'def (thread pool)'}")
-        ax.set_xscale("log")
-        ax.set_xticks([1, 5, 10, 25, 50])
-        ax.set_xticklabels(["1", "5", "10", "25", "50"])
-        ax.set_xlabel("Concurrent users")
-        ax.set_ylabel(ylabel)
-        if k == 1:
-            ax.set_yscale("log")
-        panel_label(ax, f"({'ab'[k]})")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.14))
+    fig, axes = plt.subplots(2, 3, figsize=(DOUBLE, 4.6), sharex=True)
+    for c, lang in enumerate(LANGS):
+        for r, (col, ylabel) in enumerate([("throughput_rps", "Throughput (requests/s)"), ("latency_p95_ms", "p95 latency (ms)")]):
+            ax = axes[r, c]
+            for tier, ls in (("tier1", "-"), ("tier2", "--")):
+                for mode, alpha, marker in (("async_blocking", 1.0, "o"), ("sync_threadpool", 0.55, "^")):
+                    sub = conc[(conc["handler_mode"] == mode) & (conc["tier"] == tier) & (conc["language"] == lang)].groupby("level", as_index=False)[col].median()
+                    ax.plot(sub["level"], sub[col], ls, marker=marker, color="#0072B2" if tier == "tier1" else "#D55E00", alpha=alpha, label=f"{'Tier-1' if tier == 'tier1' else 'Tier-2 INT8'}, {'async def' if mode == 'async_blocking' else 'def (thread pool)'}")
+            ax.set_xscale("log")
+            ax.set_xticks([1, 5, 10, 25, 50])
+            ax.set_xticklabels(["1", "5", "10", "25", "50"])
+            if r == 1:
+                ax.set_xlabel("Concurrent users")
+                ax.set_yscale("log")
+            if c == 0:
+                ax.set_ylabel(ylabel)
+            if r == 0:
+                ax.set_title(LANG_LABELS[lang], color=LANG_COLORS[lang])
+            panel_label(ax, f"({'abcdef'[r * 3 + c]})")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.06))
     fig.tight_layout(w_pad=1.2)
     return save_figure(fig, out_dir, "figS1_handler_modes")
 
 
 def figure_hybrid(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     cells = pd.read_csv(stats_dir / "hybrid_cells_aggregate.csv")
-    src.add("fig4_hybrid", "tables/stats/hybrid_cells_aggregate.csv")
+    src.add("fig6_hybrid", "tables/stats/hybrid_cells_aggregate.csv")
     levels = sorted(cells["concurrency"].unique())
     fig, axes = plt.subplots(2, len(levels), figsize=(DOUBLE, 4.4), sharex=True)
     for c, level in enumerate(levels):
@@ -248,14 +252,14 @@ def figure_hybrid(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
             panel_label(ax, f"({'abcdef'[r * len(levels) + c]})")
     axes[0, 0].legend(loc="upper left")
     fig.tight_layout()
-    return save_figure(fig, out_dir, "fig4_hybrid")
+    return save_figure(fig, out_dir, "fig6_hybrid")
 
 
 def figure_fidelity(stats_dir: Path, fidelity_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     per = pd.read_parquet(fidelity_dir / "per_sentence_fidelity.parquet")
     var = pd.read_csv(stats_dir / "ablation_variant_fidelity.csv")
-    src.add("fig5_fidelity", "tables/fidelity/per_sentence_fidelity.parquet")
-    src.add("fig5_fidelity", "tables/stats/ablation_variant_fidelity.csv")
+    src.add("fig4_fidelity", "tables/fidelity/per_sentence_fidelity.parquet")
+    src.add("fig4_fidelity", "tables/stats/ablation_variant_fidelity.csv")
     fig, axes = plt.subplots(1, 3, figsize=(DOUBLE, 3.1), gridspec_kw={"width_ratios": [0.85, 1.55, 0.9]})
     ax = axes[0]
     data = [per.loc[per["language"] == l, "cos_token_mean"].to_numpy() for l in LANGS]
@@ -295,12 +299,12 @@ def figure_fidelity(stats_dir: Path, fidelity_dir: Path, out_dir: Path, src: Sou
             ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.62))
         panel_label(ax, letter)
     fig.tight_layout(w_pad=0.8)
-    return save_figure(fig, out_dir, "fig5_fidelity")
+    return save_figure(fig, out_dir, "fig4_fidelity")
 
 
 def figure_threads(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     th = pd.read_csv(stats_dir / "ablation_thread_scaling.csv")
-    src.add("fig6_thread_scaling", "tables/stats/ablation_thread_scaling.csv")
+    src.add("fig7_thread_scaling", "tables/stats/ablation_thread_scaling.csv")
     fig, axes = plt.subplots(1, 3, figsize=(DOUBLE, 2.5), sharey=True)
     for ax, lang in zip(axes, LANGS):
         for model, color, label in (("fp32", BACKEND_COLORS["onnx_fp32_cpu"], "ONNX FP32"), ("int8_default", BACKEND_COLORS["onnx_int8_cpu"], "ONNX INT8")):
@@ -318,7 +322,7 @@ def figure_threads(stats_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     for k, ax in enumerate(axes):
         panel_label(ax, f"({'abc'[k]})")
     fig.tight_layout(w_pad=1.0)
-    return save_figure(fig, out_dir, "fig6_thread_scaling")
+    return save_figure(fig, out_dir, "fig7_thread_scaling")
 
 
 def figure_ecdf(local: pd.DataFrame, out_dir: Path, src: Sources) -> list[str]:
@@ -378,6 +382,39 @@ def figure_diagnostic(diag_dir: Path, out_dir: Path, src: Sources) -> list[str]:
     return save_figure(fig, out_dir, "figS3_flag_diagnostic")
 
 
+def figure_architecture(out_dir: Path, src: Sources) -> list[str]:
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    src.add("fig1_architecture", "src/benchmarks/serving_app.py")
+    fig, ax = plt.subplots(figsize=(DOUBLE, 3.3))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 50)
+    ax.axis("off")
+
+    def box(x, y, w, h, title, lines, color):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.0", linewidth=1.2, edgecolor=color, facecolor="white"))
+        ax.text(x + w / 2, y + h - 1.8, title, ha="center", va="top", fontsize=7, fontweight="bold", color=color)
+        for i, line in enumerate(lines):
+            ax.text(x + w / 2, y + h - 6.4 - i * 3.9, line, ha="center", va="top", fontsize=6.1, color="#222222")
+
+    def arrow(x1, y1, x2, y2, label=None, color="#444444", lx=None, ly=None):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=9, linewidth=1.1, color=color))
+        if label:
+            ax.text(lx if lx is not None else (x1 + x2) / 2, ly if ly is not None else (y1 + y2) / 2 + 1.2, label, ha="center", va="bottom", fontsize=6.1, color=color)
+
+    box(0.5, 16, 17, 26, "Client", ["POST /hybrid/{lang}", "text, request id,", "optional escalate", "flag"], "#0072B2")
+    box(23, 34, 25, 14, "Tier 1: dictionary", ["MeCab (JA), Jieba (ZH),", "Kiwi (KO); always runs"], "#009E73")
+    box(23, 1.5, 25, 22, "Escalation gate", ["forced flag (sweep), or", "natural policy: Tier-1", "length above P75 or", "unknown subword"], "#E69F00")
+    box(56, 1.5, 20, 22, "Tier 2: ONNX INT8", ["CPU, ELECTRA-Small", "encoder plus", "replaced-token", "detection head"], "#D55E00")
+    box(82, 14, 17.5, 28, "Response", ["escalated, reason", "tier1_ms, tier2_ms", "server_ms", "rtd_max", "n_tier1_tokens"], "#0072B2")
+    arrow(18, 36, 22.5, 41, "always", "#009E73", lx=20, ly=44.5)
+    arrow(18, 22, 22.5, 14, None, "#E69F00")
+    arrow(48.5, 12.5, 55.5, 12.5, "escalate", "#D55E00", lx=52, ly=14)
+    arrow(48.5, 42, 81.5, 36, "Tier-1 result", "#009E73", lx=66, ly=41)
+    arrow(76.5, 20, 81.5, 24, "RTD score", "#D55E00", lx=71, ly=24.5)
+    return save_figure(fig, out_dir, "fig1_architecture")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="results")
@@ -398,6 +435,7 @@ def main() -> None:
     src = Sources()
     local = read_local(raw_dir)
     written: list[str] = []
+    written += figure_architecture(out_dir, src)
     written += figure_latency(local, stats_dir, out_dir, src)
     written += figure_stages(local, stats_dir, out_dir, src)
     written += figure_http(stats_dir, out_dir, src)
